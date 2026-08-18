@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html
+    lang="ja"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="WebShopの注文完了画面です。"
+    >
+
+    <title>注文完了 | WebShop</title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- 全ページ共通CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/common.css}"
+        href="/css/common.css"
+    >
+
+    <!-- 注文完了画面専用CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/order-complete.css}"
+        href="/css/order-complete.css"
+    >
+
+    <!-- 全ページ共通JavaScript -->
+    <script
+        th:src="@{/js/common.js}"
+        src="/js/common.js"
+        defer
+    ></script>
+</head>
+
+<body class="order-complete-page">
+
+    <!-- =====================================================
+         ヘッダー
+    ====================================================== -->
+    <header class="shop-header">
+
+        <div class="shop-header__inner">
+
+            <!-- ブランド -->
+            <a
+                href="/webshop/products"
+                th:href="@{/webshop/products}"
+                class="brand"
+                aria-label="WebShopの商品一覧ページへ移動"
+            >
+                <span class="brand__logo">
+                    W
+                </span>
+
+                <span class="brand__text">
+
+                    <span class="brand__name">
+                        WebShop
+                    </span>
+
+                    <span class="brand__subtext">
+                        Premium Online Store
+                    </span>
+
+                </span>
+            </a>
+
+            <!-- メインナビゲーション -->
+            <nav
+                class="order-complete-navigation"
+                aria-label="メインメニュー"
+            >
+                <a
+                    href="/webshop/products"
+                    th:href="@{/webshop/products}"
+                    class="order-complete-navigation__link"
+                >
+                    商品一覧
+                </a>
+
+                <a
+                    href="/webshop/cart"
+                    th:href="@{/webshop/cart}"
+                    class="order-complete-navigation__link"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M7 18c-1.1 0-2 .9-2 2s.9 2 2
+                               2 2-.9 2-2-.9-2-2-2Zm10 0c-1.1
+                               0-2 .9-2 2s.9 2 2 2 2-.9
+                               2-2-.9-2-2-2ZM7.2 14h9.9c.8
+                               0 1.5-.4 1.8-1.1L22 6H6.2l-.9-2H2v2h2
+                               l3.6 7.6L6.2 16c-.7 1.2.2 2.7
+                               1.6 2.7H20v-2H7.8l1.1-2
+                               c-.5-.1-1-.3-1.7-.7Z"
+                        />
+                    </svg>
+
+                    <span>
+                        カート
+                    </span>
+                </a>
+            </nav>
+
+            <!-- ログイン中のユーザー情報 -->
+            <div
+                class="shop-header__account"
+                sec:authorize="isAuthenticated()"
+            >
+
+                <div class="account-summary">
+
+                    <span class="account-summary__label">
+                        ログイン中
+                    </span>
+
+                    <span
+                        class="account-summary__name"
+                        sec:authentication="name"
+                    >
+                        user
+                    </span>
+
+                </div>
+
+                <!--
+                    Spring Securityのログアウト処理。
+                    th:actionによってCSRFトークンが自動追加される。
+                -->
+                <form
+                    action="/logout"
+                    th:action="@{/logout}"
+                    method="post"
+                    class="logout-form"
+                >
+                    <button
+                        type="submit"
+                        class="button button--secondary"
+                    >
+                        ログアウト
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- =====================================================
+         メインコンテンツ
+    ====================================================== -->
+    <main class="order-complete-main">
+
+        <!-- パンくずリスト -->
+        <nav
+            class="breadcrumb"
+            aria-label="パンくずリスト"
+        >
+            <ol class="breadcrumb__list">
+
+                <li class="breadcrumb__item">
+
+                    <a
+                        href="/webshop/products"
+                        th:href="@{/webshop/products}"
+                        class="breadcrumb__link"
+                    >
+                        商品一覧
+                    </a>
+
+                </li>
+
+                <li
+                    class="breadcrumb__item"
+                    aria-current="page"
+                >
+                    注文完了
+                </li>
+
+            </ol>
+        </nav>
+
+        <!-- 注文手続きの進行状況 -->
+        <ol
+            class="checkout-progress"
+            aria-label="注文手続きの進行状況"
+        >
+            <li class="checkout-progress__item">
+
+                <span class="checkout-progress__number">
+                    1
+                </span>
+
+                <span class="checkout-progress__label">
+                    カート
+                </span>
+
+            </li>
+
+            <li class="checkout-progress__item">
+
+                <span class="checkout-progress__number">
+                    2
+                </span>
+
+                <span class="checkout-progress__label">
+                    情報入力
+                </span>
+
+            </li>
+
+            <li
+                class="checkout-progress__item
+                       checkout-progress__item--complete"
+                aria-current="step"
+            >
+
+                <span class="checkout-progress__number">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m9 16.2-4.2-4.2-1.4
+                               1.4L9 19 21 7l-1.4-1.4L9
+                               16.2Z"
+                        />
+                    </svg>
+
+                </span>
+
+                <span class="checkout-progress__label">
+                    注文完了
+                </span>
+
+            </li>
+        </ol>
+
+        <!-- =================================================
+             注文完了カード
+        ================================================== -->
+        <section
+            class="order-complete"
+            aria-labelledby="order-complete-title"
+            aria-live="polite"
+        >
+
+            <!-- 完了アイコン -->
+            <div
+                class="order-complete__icon"
+                aria-hidden="true"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 2a10 10 0 1 0 0 20
+                           10 10 0 0 0 0-20Zm-1.2
+                           14.5-4.3-4.3 1.4-1.4
+                           2.9 2.9 5.5-5.5 1.4
+                           1.4-6.9 6.9Z"
+                    />
+                </svg>
+            </div>
+
+            <span class="order-complete__eyebrow">
+                ORDER COMPLETED
+            </span>
+
+            <h1
+                id="order-complete-title"
+                class="order-complete__title"
+            >
+                ご注文ありがとうございます
+            </h1>
+
+            <p class="order-complete__description">
+
+                <span
+                    class="order-complete__recipient"
+                    th:text="${recipientName}"
+                >
+                    お客様
+                </span>
+
+                様のご注文を受け付けました。
+                注文内容を確認後、発送準備を開始します。
+
+            </p>
+
+            <!-- 注文番号 -->
+            <div class="order-number">
+
+                <span class="order-number__label">
+                    ORDER NUMBER
+                </span>
+
+                <strong
+                    class="order-number__value"
+                    th:text="${orderNumber}"
+                >
+                    WS-20260723120000-ABCDEFGHIJ
+                </strong>
+
+                <p class="order-number__notice">
+                    お問い合わせの際に必要となるため、
+                    注文番号を保存してください。
+                </p>
+
+            </div>
+
+            <!-- =================================================
+                 注文情報
+            ================================================== -->
+            <section
+                class="order-information"
+                aria-labelledby="order-information-title"
+            >
+
+                <div class="order-information__header">
+
+                    <span class="order-information__eyebrow">
+                        ORDER INFORMATION
+                    </span>
+
+                    <h2
+                        id="order-information-title"
+                        class="order-information__title"
+                    >
+                        注文情報
+                    </h2>
+
+                </div>
+
+                <dl class="order-information__list">
+
+                    <!-- 注文日時 -->
+                    <div class="order-information__row">
+
+                        <dt>
+                            注文日時
+                        </dt>
+
+                        <dd th:text="${orderedAt}">
+                            2026年7月23日 15:00
+                        </dd>
+
+                    </div>
+
+                    <!-- 宛名 -->
+                    <div class="order-information__row">
+
+                        <dt>
+                            お届け先名
+                        </dt>
+
+                        <dd>
+
+                            <span th:text="${recipientName}">
+                                山田 太郎
+                            </span>
+
+                            様
+                        </dd>
+
+                    </div>
+
+                    <!-- 支払い方法 -->
+                    <div class="order-information__row">
+
+                        <dt>
+                            支払い方法
+                        </dt>
+
+                        <dd th:text="${paymentMethodName}">
+                            クレジットカード
+                        </dd>
+
+                    </div>
+
+                    <!-- 注文状態 -->
+                    <div class="order-information__row">
+
+                        <dt>
+                            注文状態
+                        </dt>
+
+                        <dd>
+
+                            <span class="order-status">
+                                <span
+                                    class="order-status__indicator"
+                                    aria-hidden="true"
+                                ></span>
+
+                                <span>
+                                    注文受付
+                                </span>
+                            </span>
+
+                        </dd>
+
+                    </div>
+
+                </dl>
+
+                <!-- 注文合計 -->
+                <div class="order-information__total">
+
+                    <span class="order-information__total-label">
+                        注文合計
+                    </span>
+
+                    <strong
+                        class="order-information__total-value"
+                        th:text="${'¥'
+                            + #numbers.formatDecimal(
+                                totalAmount,
+                                1,
+                                'COMMA',
+                                0,
+                                'POINT'
+                            )}"
+                    >
+                        ¥0
+                    </strong>
+
+                    <span class="order-information__tax">
+                        税込
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+                 今後の流れ
+            ================================================== -->
+            <section
+                class="next-steps"
+                aria-labelledby="next-steps-title"
+            >
+
+                <div class="next-steps__header">
+
+                    <span class="next-steps__eyebrow">
+                        WHAT HAPPENS NEXT
+                    </span>
+
+                    <h2
+                        id="next-steps-title"
+                        class="next-steps__title"
+                    >
+                        今後の流れ
+                    </h2>
+
+                </div>
+
+                <ol class="next-steps__list">
+
+                    <li class="next-steps__item">
+
+                        <span class="next-steps__number">
+                            1
+                        </span>
+
+                        <div class="next-steps__content">
+
+                            <h3>
+                                注文内容の確認
+                            </h3>
+
+                            <p>
+                                ご注文の商品、配送先、支払い方法を確認します。
+                            </p>
+
+                        </div>
+
+                    </li>
+
+                    <li class="next-steps__item">
+
+                        <span class="next-steps__number">
+                            2
+                        </span>
+
+                        <div class="next-steps__content">
+
+                            <h3>
+                                発送準備
+                            </h3>
+
+                            <p>
+                                在庫を確保し、商品の梱包と発送準備を行います。
+                            </p>
+
+                        </div>
+
+                    </li>
+
+                    <li class="next-steps__item">
+
+                        <span class="next-steps__number">
+                            3
+                        </span>
+
+                        <div class="next-steps__content">
+
+                            <h3>
+                                商品の発送
+                            </h3>
+
+                            <p>
+                                発送が完了すると、注文状態が発送済みに更新されます。
+                            </p>
+
+                        </div>
+
+                    </li>
+
+                </ol>
+
+            </section>
+
+            <!-- =================================================
+                 画面下部の操作
+            ================================================== -->
+            <div class="order-complete__actions">
+
+                <a
+                    href="/webshop/products"
+                    th:href="@{/webshop/products}"
+                    class="button
+                           button--primary
+                           order-complete__primary-button"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M3 3h18v18H3V3Zm2 2v14h14V5H5Zm2
+                               2h10v4H7V7Zm0 6h4v4H7v-4Zm6
+                               0h4v4h-4v-4Z"
+                        />
+                    </svg>
+
+                    <span>
+                        商品一覧へ戻る
+                    </span>
+                </a>
+
+                <a
+                    href="/webshop/cart"
+                    th:href="@{/webshop/cart}"
+                    class="button
+                           button--secondary
+                           order-complete__secondary-button"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M7 18c-1.1 0-2 .9-2 2s.9 2 2
+                               2 2-.9 2-2-.9-2-2-2Zm10 0c-1.1
+                               0-2 .9-2 2s.9 2 2 2 2-.9
+                               2-2-.9-2-2-2ZM7.2 14h9.9c.8
+                               0 1.5-.4 1.8-1.1L22 6H6.2l-.9-2H2v2h2
+                               l3.6 7.6L6.2 16c-.7 1.2.2 2.7
+                               1.6 2.7H20v-2H7.8l1.1-2
+                               c-.5-.1-1-.3-1.7-.7Z"
+                        />
+                    </svg>
+
+                    <span>
+                        カートを確認する
+                    </span>
+                </a>
+
+            </div>
+
+            <p class="order-complete__support">
+                注文内容に関するお問い合わせには、
+                注文番号をご用意ください。
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         フッター
+    ====================================================== -->
+    <footer class="site-footer">
+
+        <p>
+            &copy;
+            <span data-current-year>2026</span>
+            WebShop. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

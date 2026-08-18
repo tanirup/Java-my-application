@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="お名前の入力エラーが発生しました。"
+    >
+
+    <title>お名前入力エラー | WebShop</title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- 共通CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/common.css}"
+        href="/css/common.css"
+    >
+
+    <!-- registname専用CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/registname.css}"
+        href="/css/registname.css"
+    >
+
+    <!-- 共通JavaScript -->
+    <script
+        th:src="@{/js/common.js}"
+        src="/js/common.js"
+        defer
+    ></script>
+
+    <!-- registname専用JavaScript -->
+    <script
+        th:src="@{/js/registname.js}"
+        src="/js/registname.js"
+        defer
+    ></script>
+
+</head>
+
+<body class="result-page">
+
+    <!-- 背景装飾 -->
+    <div class="background-decoration" aria-hidden="true">
+
+        <div
+            class="background-decoration__circle
+                   background-decoration__circle--one"
+        ></div>
+
+        <div
+            class="background-decoration__circle
+                   background-decoration__circle--two"
+        ></div>
+
+        <div class="background-decoration__grid"></div>
+
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+
+        <div class="site-header__inner">
+
+            <a
+                href="/webshop"
+                th:href="@{/webshop}"
+                class="brand"
+                aria-label="WebShopトップページ"
+            >
+                <span class="brand__logo">W</span>
+
+                <span class="brand__text">
+
+                    <span class="brand__name">
+                        WebShop
+                    </span>
+
+                    <span class="brand__subtext">
+                        Premium Online Store
+                    </span>
+
+                </span>
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="result-layout">
+
+        <section
+            class="result-card result-card--error"
+            data-animate="fade-up"
+        >
+
+            <!-- エラーアイコン -->
+            <div
+                class="result-icon result-icon--error"
+                aria-hidden="true"
+            >
+                ⚠️
+            </div>
+
+            <!-- 見出し -->
+            <div class="result-card__header">
+
+                <span class="result-card__label">
+                    NAME ERROR
+                </span>
+
+                <h1>
+                    お名前入力エラー
+                </h1>
+
+                <p>
+                    新規登録に必要なお名前を確認できませんでした。
+                </p>
+
+            </div>
+
+            <!-- エラーメッセージ -->
+            <div class="result-message">
+
+                <p class="result-message__warning">
+                    お名前が入力されていません。
+                </p>
+
+                <p>
+                    お名前を入力して、
+                    もう一度新規登録を行ってください。
+                </p>
+
+            </div>
+
+            <!-- 入力時の確認事項 -->
+            <div class="error-help">
+
+                <h2 class="error-help__title">
+                    お名前入力時の確認事項
+                </h2>
+
+                <ul class="error-help__list">
+
+                    <li>
+                        お名前が入力されていること
+                    </li>
+
+                    <li>
+                        空白だけの入力になっていないこと
+                    </li>
+
+                    <li>
+                        50文字以内で入力されていること
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- 操作ボタン -->
+            <div class="result-actions">
+
+                <a
+                    href="/webshop/register"
+                    th:href="@{/webshop/register}"
+                    class="button button--primary"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="m11 5 1.4 1.4L7.8 11H20v2H7.8l4.6
+                               4.6L11 19l-7-7 7-7Z"
+                        />
+                    </svg>
+
+                    <span>
+                        新規登録画面へ戻る
+                    </span>
+                </a>
+
+            </div>
+
+            <!-- 補足 -->
+            <p class="result-note">
+                WebShop Registration System
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="site-footer">
+
+        <p>
+            &copy;
+            <span data-current-year>2026</span>
+            WebShop. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

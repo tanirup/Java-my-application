@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html
+    lang="ja"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="WebShopのショッピングカート画面です。"
+    >
+
+    <title>ショッピングカート | WebShop</title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- 全ページ共通CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/common.css}"
+        href="/css/common.css"
+    >
+
+    <!-- カート画面専用CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/cart.css}"
+        href="/css/cart.css"
+    >
+
+    <!-- 全ページ共通JavaScript -->
+    <script
+        th:src="@{/js/common.js}"
+        src="/js/common.js"
+        defer
+    ></script>
+</head>
+
+<body class="cart-page">
+
+    <!-- =====================================================
+         ヘッダー
+    ====================================================== -->
+    <header class="shop-header">
+
+        <div class="shop-header__inner">
+
+            <!-- =============================================
+                 ブランド
+            ============================================== -->
+            <a
+                href="/webshop/products"
+                th:href="@{/webshop/products}"
+                class="brand"
+                aria-label="WebShopの商品一覧ページへ移動"
+            >
+                <span class="brand__logo">
+                    W
+                </span>
+
+                <span class="brand__text">
+
+                    <span class="brand__name">
+                        WebShop
+                    </span>
+
+                    <span class="brand__subtext">
+                        Premium Online Store
+                    </span>
+
+                </span>
+            </a>
+
+            <!-- =============================================
+                 メインナビゲーション
+            ============================================== -->
+            <nav
+                class="shop-navigation"
+                aria-label="メインメニュー"
+            >
+
+                <!-- 商品一覧 -->
+                <a
+                    href="/webshop/products"
+                    th:href="@{/webshop/products}"
+                    class="shop-navigation__link"
+                >
+                    <svg
+                        class="shop-navigation__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M4 3h16a2 2 0 0 1 2 2v14a2
+                               2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2
+                               2 0 0 1 2-2Zm0 2v14h16V5H4Zm3
+                               3h4v4H7V8Zm6 0h4v4h-4V8Zm-6
+                               6h4v3H7v-3Zm6 0h4v3h-4v-3Z"
+                        />
+                    </svg>
+
+                    <span class="shop-navigation__text">
+                        商品一覧
+                    </span>
+                </a>
+
+                <!-- カート -->
+                <a
+                    href="/webshop/cart"
+                    th:href="@{/webshop/cart}"
+                    class="shop-navigation__link
+                           shop-navigation__link--cart
+                           shop-navigation__link--active"
+                    aria-current="page"
+                >
+                    <svg
+                        class="shop-navigation__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M7 18c-1.1 0-2 .9-2 2s.9 2 2
+                               2 2-.9 2-2-.9-2-2-2Zm10 0c-1.1
+                               0-2 .9-2 2s.9 2 2 2 2-.9
+                               2-2-.9-2-2-2ZM7.2 14h9.9c.8
+                               0 1.5-.4 1.8-1.1L22 6H6.2l-.9-2H2v2h2
+                               l3.6 7.6L6.2 16c-.7 1.2.2 2.7
+                               1.6 2.7H20v-2H7.8l1.1-2
+                               c-.5-.1-1-.3-1.7-.7Z"
+                        />
+                    </svg>
+
+                    <span class="shop-navigation__text">
+                        カート
+                    </span>
+
+                    <span
+                        class="shop-navigation__count"
+                        th:text="${totalQuantity}"
+                        th:attr="aria-label=${'カート内の商品数は'
+                            + totalQuantity
+                            + '点です'}"
+                    >
+                        0
+                    </span>
+                </a>
+
+                <!-- 購入履歴 -->
+                <a
+                    href="/webshop/orders"
+                    th:href="@{/webshop/orders}"
+                    class="shop-navigation__link
+                           shop-navigation__link--history"
+                >
+                    <svg
+                        class="shop-navigation__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M13 3a9 9 0 1 1-8.5
+                               6H2l3.5-3.5L9 9H6.5A6.5
+                               6.5 0 1 0 13 5.5V3Zm-1
+                               4h2v5.2l3.6 2.1-1 1.7L12
+                               13.3V7Z"
+                        />
+                    </svg>
+
+                    <span class="shop-navigation__text">
+                        購入履歴
+                    </span>
+                </a>
+
+            </nav>
+
+            <!-- =============================================
+                 ログイン中のユーザー情報
+            ============================================== -->
+            <div
+                class="shop-header__account"
+                sec:authorize="isAuthenticated()"
+            >
+
+                <div class="account-summary">
+
+                    <span class="account-summary__label">
+                        ログイン中
+                    </span>
+
+                    <span
+                        class="account-summary__name"
+                        sec:authentication="name"
+                    >
+                        user
+                    </span>
+
+                </div>
+
+                <form
+                    action="/logout"
+                    th:action="@{/logout}"
+                    method="post"
+                    class="logout-form"
+                >
+                    <button
+                        type="submit"
+                        class="button button--secondary"
+                    >
+                        ログアウト
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- =====================================================
+         メインコンテンツ
+    ====================================================== -->
+    <main class="cart-main">
+
+        <!-- パンくずリスト -->
+        <nav
+            class="breadcrumb"
+            aria-label="パンくずリスト"
+        >
+            <ol class="breadcrumb__list">
+
+                <li class="breadcrumb__item">
+
+                    <a
+                        href="/webshop/products"
+                        th:href="@{/webshop/products}"
+                        class="breadcrumb__link"
+                    >
+                        商品一覧
+                    </a>
+
+                </li>
+
+                <li
+                    class="breadcrumb__item"
+                    aria-current="page"
+                >
+                    ショッピングカート
+                </li>
+
+            </ol>
+        </nav>
+
+        <!-- ページ見出し -->
+        <section class="cart-hero">
+
+            <div class="cart-hero__content">
+
+                <span class="cart-hero__eyebrow">
+                    SHOPPING CART
+                </span>
+
+                <h1 class="cart-hero__title">
+                    ショッピングカート
+                </h1>
+
+                <p class="cart-hero__description">
+                    カートに追加した商品と購入数量を確認できます。
+                </p>
+
+            </div>
+
+            <div
+                class="cart-hero__status"
+                aria-label="カート内の商品数"
+            >
+                <span class="cart-hero__status-label">
+                    TOTAL QUANTITY
+                </span>
+
+                <strong
+                    class="cart-hero__status-value"
+                    th:text="${totalQuantity}"
+                >
+                    0
+                </strong>
+
+                <span class="cart-hero__status-unit">
+                    ITEMS
+                </span>
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             処理結果メッセージ
+        ================================================== -->
+        <section
+            class="cart-messages"
+            aria-live="polite"
+            aria-atomic="true"
+        >
+
+            <div
+                class="message message--success"
+                th:if="${successMessage != null}"
+                role="status"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M12 2a10 10 0 1 0 0 20
+                           10 10 0 0 0 0-20Zm-1.2
+                           14.5-4.3-4.3 1.4-1.4
+                           2.9 2.9 5.5-5.5 1.4
+                           1.4-6.9 6.9Z"
+                    />
+                </svg>
+
+                <span th:text="${successMessage}">
+                    処理が完了しました。
+                </span>
+            </div>
+
+            <div
+                class="message message--error"
+                th:if="${errorMessage != null}"
+                role="alert"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M12 2a10 10 0 1 0 0 20
+                           10 10 0 0 0 0-20Zm1
+                           14h-2v-2h2v2Zm0-4h-2V7h2v5Z"
+                    />
+                </svg>
+
+                <span th:text="${errorMessage}">
+                    処理中にエラーが発生しました。
+                </span>
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             カートが空の場合
+        ================================================== -->
+        <section
+            class="empty-cart"
+            th:if="${cartEmpty}"
+            aria-labelledby="empty-cart-title"
+        >
+
+            <div
+                class="empty-cart__icon"
+                aria-hidden="true"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M7 18c-1.1 0-2 .9-2 2s.9
+                           2 2 2 2-.9 2-2-.9-2-2-2Zm10
+                           0c-1.1 0-2 .9-2 2s.9 2 2
+                           2 2-.9 2-2-.9-2-2-2ZM7.2
+                           14h9.9c.8 0 1.5-.4
+                           1.8-1.1L22 6H6.2l-.9-2H2v2h2
+                           l3.6 7.6L6.2 16c-.7 1.2.2
+                           2.7 1.6 2.7H20v-2H7.8l1.1-2
+                           c-.5-.1-1-.3-1.7-.7Z"
+                    />
+                </svg>
+            </div>
+
+            <span class="empty-cart__eyebrow">
+                YOUR CART IS EMPTY
+            </span>
+
+            <h2
+                id="empty-cart-title"
+                class="empty-cart__title"
+            >
+                カートに商品が入っていません
+            </h2>
+
+            <p class="empty-cart__description">
+                商品一覧から気になる商品をカートへ追加してください。
+            </p>
+
+            <a
+                href="/webshop/products"
+                th:href="@{/webshop/products}"
+                class="button button--primary
+                       empty-cart__button"
+            >
+                商品を探す
+            </a>
+
+        </section>
+
+        <!-- =================================================
+             カートに商品がある場合
+        ================================================== -->
+        <div
+            class="cart-layout"
+            th:unless="${cartEmpty}"
+        >
+
+            <!-- =============================================
+                 カート商品一覧
+            ============================================== -->
+            <section
+                class="cart-items"
+                aria-labelledby="cart-items-title"
+            >
+
+                <div class="cart-items__header">
+
+                    <div>
+
+                        <span class="cart-items__eyebrow">
+                            CART ITEMS
+                        </span>
+
+                        <h2
+                            id="cart-items-title"
+                            class="cart-items__title"
+                        >
+                            カート内の商品
+                        </h2>
+
+                    </div>
+
+                    <span class="cart-items__count">
+
+                        <span th:text="${distinctItemCount}">
+                            0
+                        </span>
+
+                        種類
+                    </span>
+
+                </div>
+
+                <!-- カート商品 -->
+                <article
+                    class="cart-item"
+                    th:each="item : ${cartItems}"
+                >
+
+                    <!-- 商品画像 -->
+                    <a
+                        th:href="@{/webshop/products/{productId}(
+                            productId=${item.productId}
+                        )}"
+                        class="cart-item__media"
+                        th:attr="aria-label=${item.productName
+                            + 'の詳細を見る'}"
+                    >
+
+                        <img
+                            th:if="${item.hasImage()}"
+                            th:src="${item.imagePath}"
+                            th:alt="${item.productName}"
+                            class="cart-item__image"
+                            loading="lazy"
+                        >
+
+                        <div
+                            th:unless="${item.hasImage()}"
+                            class="cart-item__placeholder"
+                            aria-hidden="true"
+                        >
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M4 3h16a2 2 0 0 1 2 2v14a2
+                                       2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2
+                                       2 0 0 1 2-2Zm0 2v14h16V5H4Zm3
+                                       11 3-4 2 2 3-4 3 6H7Zm2-8a2
+                                       2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                                />
+                            </svg>
+                        </div>
+
+                    </a>
+
+                    <!-- 商品情報 -->
+                    <div class="cart-item__information">
+
+                        <span class="cart-item__code">
+
+                            商品コード：
+
+                            <span th:text="${item.productCode}">
+                                DIGITAL-001
+                            </span>
+
+                        </span>
+
+                        <h3 class="cart-item__name">
+
+                            <a
+                                th:href="@{/webshop/products/{productId}(
+                                    productId=${item.productId}
+                                )}"
+                                th:text="${item.productName}"
+                            >
+                                商品名
+                            </a>
+
+                        </h3>
+
+                        <p class="cart-item__unit-price">
+
+                            単価：
+
+                            <strong
+                                th:text="${'¥'
+                                    + #numbers.formatDecimal(
+                                        item.unitPrice,
+                                        1,
+                                        'COMMA',
+                                        0,
+                                        'POINT'
+                                    )}"
+                            >
+                                ¥0
+                            </strong>
+
+                        </p>
+
+                        <!-- 数量変更 -->
+                        <form
+                            th:action="@{/webshop/cart/items/{productId}/quantity(
+                                productId=${item.productId}
+                            )}"
+                            method="post"
+                            class="quantity-form"
+                        >
+
+                            <label
+                                th:for="${'quantity-' + item.productId}"
+                                class="quantity-form__label"
+                            >
+                                数量
+                            </label>
+
+                            <input
+                                type="number"
+                                name="quantity"
+                                th:id="${'quantity-' + item.productId}"
+                                th:value="${item.quantity}"
+                                min="1"
+                                max="99"
+                                step="1"
+                                required
+                                inputmode="numeric"
+                                class="quantity-form__input"
+                            >
+
+                            <button
+                                type="submit"
+                                class="button button--secondary
+                                       quantity-form__button"
+                            >
+                                数量を更新
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- 商品小計・削除 -->
+                    <div class="cart-item__actions">
+
+                        <div class="cart-item__subtotal">
+
+                            <span class="cart-item__subtotal-label">
+                                小計
+                            </span>
+
+                            <strong
+                                class="cart-item__subtotal-value"
+                                th:text="${'¥'
+                                    + #numbers.formatDecimal(
+                                        item.subtotal,
+                                        1,
+                                        'COMMA',
+                                        0,
+                                        'POINT'
+                                    )}"
+                            >
+                                ¥0
+                            </strong>
+
+                        </div>
+
+                        <form
+                            th:action="@{/webshop/cart/items/{productId}/remove(
+                                productId=${item.productId}
+                            )}"
+                            method="post"
+                            class="remove-form"
+                        >
+                            <button
+                                type="submit"
+                                class="remove-form__button"
+                                th:attr="aria-label=${item.productName
+                                    + 'をカートから削除'}"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M6 19c0 1.1.9 2 2 2h8c1.1
+                                           0 2-.9 2-2V7H6v12ZM8
+                                           9h8v10H8V9Zm7.5-5-1-1h-5
+                                           l-1 1H5v2h14V4h-3.5Z"
+                                    />
+                                </svg>
+
+                                <span>
+                                    削除
+                                </span>
+                            </button>
+                        </form>
+
+                    </div>
+
+                </article>
+
+                <!-- 商品一覧・カート全削除 -->
+                <div class="cart-items__footer">
+
+                    <a
+                        href="/webshop/products"
+                        th:href="@{/webshop/products}"
+                        class="cart-items__continue-link"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="m11 5-7 7 7 7 1.4-1.4L7.8
+                                   13H20v-2H7.8l4.6-4.6L11 5Z"
+                            />
+                        </svg>
+
+                        <span>
+                            買い物を続ける
+                        </span>
+                    </a>
+
+                    <form
+                        th:action="@{/webshop/cart/clear}"
+                        method="post"
+                        class="clear-cart-form"
+                    >
+                        <button
+                            type="submit"
+                            class="clear-cart-form__button"
+                        >
+                            カートを空にする
+                        </button>
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- =============================================
+                 注文内容
+            ============================================== -->
+            <aside
+                class="order-summary"
+                aria-labelledby="order-summary-title"
+            >
+
+                <span class="order-summary__eyebrow">
+                    ORDER SUMMARY
+                </span>
+
+                <h2
+                    id="order-summary-title"
+                    class="order-summary__title"
+                >
+                    注文内容
+                </h2>
+
+                <dl class="order-summary__details">
+
+                    <div class="order-summary__row">
+
+                        <dt>
+                            商品の種類
+                        </dt>
+
+                        <dd>
+                            <span th:text="${distinctItemCount}">
+                                0
+                            </span>
+                            種類
+                        </dd>
+
+                    </div>
+
+                    <div class="order-summary__row">
+
+                        <dt>
+                            商品数量
+                        </dt>
+
+                        <dd>
+                            <span th:text="${totalQuantity}">
+                                0
+                            </span>
+                            点
+                        </dd>
+
+                    </div>
+
+                    <div
+                        class="order-summary__row
+                               order-summary__row--shipping"
+                    >
+
+                        <dt>
+                            送料
+                        </dt>
+
+                        <dd>
+                            無料
+                        </dd>
+
+                    </div>
+
+                </dl>
+
+                <!-- 商品合計 -->
+                <div class="order-summary__total">
+
+                    <span class="order-summary__total-label">
+                        商品合計
+                    </span>
+
+                    <strong
+                        class="order-summary__total-value"
+                        th:text="${'¥'
+                            + #numbers.formatDecimal(
+                                totalAmount,
+                                1,
+                                'COMMA',
+                                0,
+                                'POINT'
+                            )}"
+                    >
+                        ¥0
+                    </strong>
+
+                    <span class="order-summary__tax">
+                        税込
+                    </span>
+
+                </div>
+
+                <!-- 注文手続き画面へ移動 -->
+                <a
+                    href="/webshop/checkout"
+                    th:href="@{/webshop/checkout}"
+                    class="button button--primary
+                           order-summary__checkout-button"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M12 1 3 5v6c0 5.6 3.8
+                               10.7 9 12 5.2-1.3 9-6.4
+                               9-12V5l-9-4Zm0 19.9C8.5
+                               19.7 5 15.4 5 11V6.3l7-3.1
+                               7 3.1V11c0 4.4-3.5 8.7-7
+                               9.9Zm-1-5.9 5-5-1.4-1.4L11
+                               12.2 9.4 10.6 8 12l3 3Z"
+                        />
+                    </svg>
+
+                    <span>
+                        注文手続きへ進む
+                    </span>
+                </a>
+
+                <p class="order-summary__notice">
+                    次の画面で配送先と支払い方法を入力し、
+                    注文内容を確定します。
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- =====================================================
+         フッター
+    ====================================================== -->
+    <footer class="site-footer">
+
+        <p>
+            &copy;
+            <span data-current-year>2026</span>
+            WebShop. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

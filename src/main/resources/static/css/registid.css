@@ -1,0 +1,158 @@
+/*********************************
+    registid.css
+*********************************/
+
+/* メインレイアウト */
+
+.result-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+/* カード全体 */
+
+.result-layout {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+}
+
+
+.result-card {
+    width: min(100%, 600px);
+
+    padding: 40px;
+
+    border-radius: 32px;
+
+    background: var(--color-surface);
+
+    box-shadow: var(--shadow-large);
+
+    text-align: center;
+}
+
+
+/* エラーアイコン */
+
+.result-icon {
+
+    font-size: 64px;
+
+    margin-bottom: 24px;
+}
+
+
+/* エラー用 */
+
+.result-card--error {
+
+    border: 1px solid rgba(255, 90, 90, .2);
+}
+
+
+/* メッセージ */
+
+.result-message {
+
+    margin-top: 20px;
+
+    line-height: 1.8;
+}
+
+
+.result-message__warning {
+
+    color: var(--color-danger);
+
+    font-weight: 700;
+
+    margin-bottom: 16px;
+}
+
+
+/* ボタン */
+
+.result-actions {
+
+    margin-top: 32px;
+}
+
+
+/* 補足 */
+
+.result-note {
+
+    margin-top: 24px;
+
+    color: var(--color-text-muted);
+
+    font-size: 13px;
+}
+/*********************************
+    registid.js連携スタイル
+*********************************/
+
+.result-card--error .result-icon,
+.result-card--error .result-card__header,
+.result-card--error .result-message,
+.result-card--error .result-actions,
+.result-card--error .result-note {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 500ms ease,
+        transform 500ms ease;
+}
+
+.result-card--error .result-icon.is-visible,
+.result-card--error .result-card__header.is-visible,
+.result-card--error .result-message.is-visible,
+.result-card--error .result-actions.is-visible,
+.result-card--error .result-note.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.result-actions .button.is-loading {
+    cursor: wait;
+    opacity: 0.78;
+    pointer-events: none;
+}
+
+.result-actions .button.is-loading svg {
+    display: none;
+}
+
+.result-actions .button.is-loading::after {
+    width: 17px;
+    height: 17px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    content: "";
+    animation:
+        registid-spinner 700ms linear infinite;
+}
+
+@keyframes registid-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .result-card--error .result-icon,
+    .result-card--error .result-card__header,
+    .result-card--error .result-message,
+    .result-card--error .result-actions,
+    .result-card--error .result-note {
+        opacity: 1;
+        transform: none;
+    }
+}

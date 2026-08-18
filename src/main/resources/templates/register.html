@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="WebShopの新規アカウント登録ページです。"
+    >
+
+    <title>新規登録 | WebShop</title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- 全ページ共通CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/common.css}"
+        href="/css/common.css"
+    >
+
+    <!-- 新規登録画面専用CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/register.css}"
+        href="/css/register.css"
+    >
+
+    <!-- 全ページ共通JavaScript -->
+    <script
+        th:src="@{/js/common.js}"
+        src="/js/common.js"
+        defer
+    ></script>
+
+    <!-- 新規登録画面専用JavaScript -->
+    <script
+        th:src="@{/js/register.js}"
+        src="/js/register.js"
+        defer
+    ></script>
+</head>
+
+<body class="auth-page">
+
+    <!-- 背景装飾 -->
+    <div class="background-decoration" aria-hidden="true">
+
+        <div
+            class="background-decoration__circle
+                   background-decoration__circle--one"
+        ></div>
+
+        <div
+            class="background-decoration__circle
+                   background-decoration__circle--two"
+        ></div>
+
+        <div class="background-decoration__grid"></div>
+
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <div class="site-header__inner">
+
+            <a
+                href="/webshop"
+                th:href="@{/webshop}"
+                class="brand"
+                aria-label="WebShopログインページ"
+            >
+                <span class="brand__logo">W</span>
+
+                <span class="brand__text">
+
+                    <span class="brand__name">
+                        WebShop
+                    </span>
+
+                    <span class="brand__subtext">
+                        Premium Online Store
+                    </span>
+
+                </span>
+            </a>
+
+            <a
+                href="/webshop"
+                th:href="@{/webshop}"
+                class="header-link"
+            >
+                ログイン
+            </a>
+
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="auth-layout auth-layout--register">
+
+        <!-- 左側の説明エリア -->
+        <section
+            class="auth-visual"
+            data-animate="fade-left"
+        >
+            <div class="auth-visual__content">
+
+                <span class="eyebrow">
+                    CREATE YOUR ACCOUNT
+                </span>
+
+                <h1 class="auth-visual__title">
+                    ショッピングを、<br>
+                    もっと<span>自由</span>に。
+                </h1>
+
+                <p class="auth-visual__description">
+                    アカウントを作成すると、お気に入り商品の管理や
+                    購入履歴の確認が簡単になります。
+                </p>
+
+                <ol class="step-list">
+
+                    <li class="step-list__item">
+
+                        <span class="step-list__number">
+                            01
+                        </span>
+
+                        <div>
+                            <h2>基本情報を入力</h2>
+
+                            <p>
+                                ユーザーID・名前・パスワードを登録します。
+                            </p>
+                        </div>
+
+                    </li>
+
+                    <li class="step-list__item">
+
+                        <span class="step-list__number">
+                            02
+                        </span>
+
+                        <div>
+                            <h2>アカウント作成</h2>
+
+                            <p>
+                                入力内容を確認してアカウントを作成します。
+                            </p>
+                        </div>
+
+                    </li>
+
+                    <li class="step-list__item">
+
+                        <span class="step-list__number">
+                            03
+                        </span>
+
+                        <div>
+                            <h2>ショッピング開始</h2>
+
+                            <p>
+                                商品検索やお気に入り機能を利用できます。
+                            </p>
+                        </div>
+
+                    </li>
+
+                </ol>
+
+            </div>
+        </section>
+
+        <!-- 右側の登録フォーム -->
+        <section
+            class="auth-panel"
+            data-animate="fade-right"
+        >
+            <div class="auth-card auth-card--register">
+
+                <div class="auth-card__header">
+
+                    <span class="auth-card__label">
+                        GET STARTED
+                    </span>
+
+                    <h2>新規アカウント作成</h2>
+
+                    <p>
+                        必要な情報を入力して登録してください。
+                    </p>
+
+                </div>
+
+				<form
+				    th:action="@{/webshop/register}"
+				    th:object="${registerForm}"
+				    method="post"
+				    class="auth-form"
+				    novalidate
+				    data-form="register"
+				>
+
+				    <!-- 名前 -->
+				    <div class="form-group">
+
+				        <label for="name">
+				            お名前
+				        </label>
+
+				        <div class="input-wrapper">
+
+				            <span
+				                class="input-wrapper__icon"
+				                aria-hidden="true"
+				            >
+				                <svg viewBox="0 0 24 24">
+				                    <path
+				                        d="M12 12a5 5 0 1 0 0-10
+				                           5 5 0 0 0 0 10Zm0-8a3
+				                           3 0 1 1 0 6 3 3 0 0 1
+				                           0-6Zm0 10c-4.42 0-8
+				                           2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5Zm-6
+				                           6v-1c0-1.17 2.34-3 6-3s6
+				                           1.83 6 3v1H6Z"
+				                    />
+				                </svg>
+				            </span>
+
+				            <input
+				                type="text"
+				                id="name"
+				                th:field="*{name}"
+				                placeholder="例：山田 太郎"
+				                autocomplete="name"
+				                maxlength="100"
+				                required
+				            >
+
+				        </div>
+
+				        <p
+				            class="form-message"
+				            th:if="${#fields.hasErrors('name')}"
+				            th:errors="*{name}"
+				            data-error-for="name"
+				            aria-live="polite"
+				        ></p>
+
+				    </div>
+
+				    <!-- ユーザーID -->
+				    <div class="form-group">
+
+				        <label for="userId">
+				            ユーザーID
+				        </label>
+
+				        <div class="input-wrapper">
+
+				            <span
+				                class="input-wrapper__icon"
+				                aria-hidden="true"
+				            >
+				                <svg viewBox="0 0 24 24">
+				                    <path
+				                        d="M4 4h16v16H4V4Zm2 2v12h12V6H6Zm3
+				                           2h6v2H9V8Zm0 4h6v2H9v-2Z"
+				                    />
+				                </svg>
+				            </span>
+
+				            <input
+				                type="text"
+				                id="userId"
+				                th:field="*{userId}"
+				                placeholder="半角英数字で入力"
+				                autocomplete="username"
+				                minlength="4"
+				                maxlength="30"
+				                pattern="[a-zA-Z0-9_]+"
+				                required
+				            >
+
+				        </div>
+
+				        <p class="form-hint">
+				            4〜30文字の半角英数字とアンダースコアが使用できます。
+				        </p>
+
+				        <p
+				            class="form-message"
+				            th:if="${#fields.hasErrors('userId')}"
+				            th:errors="*{userId}"
+				            data-error-for="userId"
+				            aria-live="polite"
+				        ></p>
+
+				    </div>
+
+				    <!-- パスワード -->
+				    <div class="form-group">
+
+				        <label for="password">
+				            パスワード
+				        </label>
+
+				        <div class="input-wrapper">
+
+				            <span
+				                class="input-wrapper__icon"
+				                aria-hidden="true"
+				            >
+				                <svg viewBox="0 0 24 24">
+				                    <path
+				                        d="M17 8h-1V6a4 4 0 0
+				                           0-8 0v2H7a3 3 0 0 0-3
+				                           3v8a3 3 0 0 0 3 3h10a3
+				                           3 0 0 0 3-3v-8a3 3 0
+				                           0 0-3-3Zm-7-2a2 2 0 0
+				                           1 4 0v2h-4V6Zm8 13a1
+				                           1 0 0 1-1 1H7a1 1 0 0
+				                           1-1-1v-8a1 1 0 0 1 1-1h10a1
+				                           1 0 0 1 1 1v8Z"
+				                    />
+				                </svg>
+				            </span>
+
+				            <input
+				                type="password"
+				                id="password"
+				                name="password"
+				                placeholder="8文字以上で入力"
+				                autocomplete="new-password"
+				                minlength="8"
+				                maxlength="64"
+				                required
+				                data-password-strength
+				            >
+
+				            <button
+				                type="button"
+				                class="password-toggle"
+				                data-password-toggle="password"
+				                aria-label="パスワードを表示する"
+				                aria-pressed="false"
+				            >
+				                <svg
+				                    class="password-toggle__show"
+				                    viewBox="0 0 24 24"
+				                    aria-hidden="true"
+				                >
+				                    <path
+				                        d="M12 5c-5.5 0-9.5 5-9.5
+				                           7s4 7 9.5 7 9.5-5
+				                           9.5-7S17.5 5 12 5Zm0
+				                           12c-3.86 0-7.07-3.22-7.48-5
+				                           .41-1.78 3.62-5 7.48-5s7.07
+				                           3.22 7.48 5c-.41 1.78-3.62
+				                           5-7.48 5Zm0-8a3 3 0 1
+				                           0 0 6 3 3 0 0 0 0-6Z"
+				                    />
+				                </svg>
+
+				                <svg
+				                    class="password-toggle__hide"
+				                    viewBox="0 0 24 24"
+				                    aria-hidden="true"
+				                >
+				                    <path
+				                        d="m3.27 2 18.73 18.73-1.27
+				                           1.27-3.02-3.02A10.8 10.8 0
+				                           0 1 12 20c-5.5 0-9.5-5-9.5-7
+				                           0-1.06 1.12-2.78 3.02-4.28L2
+				                           5.27 3.27 2Zm3.69 8.16C5.53
+				                           11.26 4.72 12.45 4.52 13c.41
+				                           1.78 3.62 5 7.48 5 1.53 0
+				                           2.95-.51 4.12-1.27l-1.6-1.6A3
+				                           3 0 0 1 9.87 10.5l-1.4-1.4c-.53
+				                           .3-1.04.66-1.51 1.06ZM12
+				                           6c5.5 0 9.5 5 9.5 7 0
+				                           .83-.69 2.04-1.9 3.27l-1.42-1.42c.76-.82
+				                           1.15-1.56 1.3-1.85-.41-1.78-3.62-5-7.48-5-.64
+				                           0-1.25.09-1.83.25L8.62
+				                           6.7A10.95 10.95 0 0 1 12 6Z"
+				                    />
+				                </svg>
+				            </button>
+
+				        </div>
+
+				        <div
+				            class="password-strength"
+				            aria-live="polite"
+				        >
+				            <div class="password-strength__bar">
+				                <span data-strength-bar></span>
+				            </div>
+
+				            <span
+				                class="password-strength__text"
+				                data-strength-text
+				            >
+				                パスワード強度
+				            </span>
+				        </div>
+
+				        <p
+				            class="form-message"
+				            th:if="${#fields.hasErrors('password')}"
+				            th:errors="*{password}"
+				            data-error-for="password"
+				            aria-live="polite"
+				        ></p>
+
+				    </div>
+
+				    <!-- パスワード確認 -->
+				    <div class="form-group">
+
+				        <label for="passwordConfirm">
+				            パスワード確認
+				        </label>
+
+				        <div class="input-wrapper">
+
+				            <span
+				                class="input-wrapper__icon"
+				                aria-hidden="true"
+				            >
+				                <svg viewBox="0 0 24 24">
+				                    <path
+				                        d="M17 8h-1V6a4 4 0 0
+				                           0-8 0v2H7a3 3 0 0 0-3
+				                           3v8a3 3 0 0 0 3 3h10a3
+				                           3 0 0 0 3-3v-8a3 3 0
+				                           0 0-3-3Zm-7-2a2 2 0 0
+				                           1 4 0v2h-4V6Zm2 12.5-3.5-3.5
+				                           1.4-1.4 2.1 2.08 4.1-4.08
+				                           1.4 1.4-5.5 5.5Z"
+				                    />
+				                </svg>
+				            </span>
+
+				            <input
+				                type="password"
+				                id="passwordConfirm"
+				                name="passwordConfirm"
+				                placeholder="もう一度入力"
+				                autocomplete="new-password"
+				                minlength="8"
+				                maxlength="64"
+				                required
+				            >
+
+				            <button
+				                type="button"
+				                class="password-toggle"
+				                data-password-toggle="passwordConfirm"
+				                aria-label="パスワードを表示する"
+				                aria-pressed="false"
+				            >
+				                <svg
+				                    class="password-toggle__show"
+				                    viewBox="0 0 24 24"
+				                    aria-hidden="true"
+				                >
+				                    <path
+				                        d="M12 5c-5.5 0-9.5 5-9.5
+				                           7s4 7 9.5 7 9.5-5
+				                           9.5-7S17.5 5 12 5Zm0
+				                           12c-3.86 0-7.07-3.22-7.48-5
+				                           .41-1.78 3.62-5 7.48-5s7.07
+				                           3.22 7.48 5c-.41 1.78-3.62
+				                           5-7.48 5Zm0-8a3 3 0 1
+				                           0 0 6 3 3 0 0 0 0-6Z"
+				                    />
+				                </svg>
+
+				                <svg
+				                    class="password-toggle__hide"
+				                    viewBox="0 0 24 24"
+				                    aria-hidden="true"
+				                >
+				                    <path
+				                        d="m3.27 2 18.73 18.73-1.27
+				                           1.27-3.02-3.02A10.8 10.8 0
+				                           0 1 12 20c-5.5 0-9.5-5-9.5-7
+				                           0-1.06 1.12-2.78 3.02-4.28L2
+				                           5.27 3.27 2Zm3.69 8.16C5.53
+				                           11.26 4.72 12.45 4.52 13c.41
+				                           1.78 3.62 5 7.48 5 1.53 0
+				                           2.95-.51 4.12-1.27l-1.6-1.6A3
+				                           3 0 0 1 9.87 10.5l-1.4-1.4c-.53
+				                           .3-1.04.66-1.51 1.06ZM12
+				                           6c5.5 0 9.5 5 9.5 7 0
+				                           .83-.69 2.04-1.9 3.27l-1.42-1.42c.76-.82
+				                           1.15-1.56 1.3-1.85-.41-1.78-3.62-5-7.48-5-.64
+				                           0-1.25.09-1.83.25L8.62
+				                           6.7A10.95 10.95 0 0 1 12 6Z"
+				                    />
+				                </svg>
+				            </button>
+
+				        </div>
+
+				        <p
+				            class="form-message"
+				            th:if="${#fields.hasErrors('passwordConfirm')}"
+				            th:errors="*{passwordConfirm}"
+				            data-error-for="passwordConfirm"
+				            aria-live="polite"
+				        ></p>
+
+				        <p
+				            class="form-message"
+				            th:if="${#fields.hasErrors('passwordConfirmed')}"
+				            th:errors="*{passwordConfirmed}"
+				            aria-live="polite"
+				        ></p>
+
+				    </div>
+
+				    <!-- 利用規約 -->
+				    <label class="checkbox checkbox--top">
+
+				        <input
+				            type="checkbox"
+				            id="terms"
+				            th:field="*{terms}"
+				        >
+
+				        <span class="checkbox__control"></span>
+
+				        <span>
+				            <a href="#" class="text-link">
+				                利用規約
+				            </a>
+
+				            と
+
+				            <a href="#" class="text-link">
+				                プライバシーポリシー
+				            </a>
+
+				            に同意します
+				        </span>
+
+				    </label>
+
+				    <p
+				        class="form-message"
+				        th:if="${#fields.hasErrors('terms')}"
+				        th:errors="*{terms}"
+				        data-error-for="terms"
+				        aria-live="polite"
+				    ></p>
+
+				    <!-- 登録ボタン -->
+				    <button
+				        type="submit"
+				        class="button button--primary button--full"
+				    >
+				        <span>
+				            アカウントを作成
+				        </span>
+
+				        <svg
+				            viewBox="0 0 24 24"
+				            aria-hidden="true"
+				        >
+				            <path
+				                d="m13 5-1.4 1.4 4.6 4.6H4v2h12.2l-4.6
+				                   4.6L13 19l7-7-7-7Z"
+				            />
+				        </svg>
+				    </button>
+
+				</form>
+
+                <p class="auth-card__footer">
+                    すでにアカウントをお持ちの方は
+
+                    <a
+                        href="/webshop"
+                        th:href="@{/webshop}"
+                        class="text-link text-link--strong"
+                    >
+                        ログイン
+                    </a>
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="site-footer">
+        <p>
+            &copy;
+            <span data-current-year>2026</span>
+            WebShop. All rights reserved.
+        </p>
+    </footer>
+
+</body>
+</html>

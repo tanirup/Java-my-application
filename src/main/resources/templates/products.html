@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html
+    lang="ja"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="WebShopの商品一覧ページです。"
+    >
+
+    <title>商品一覧 | WebShop</title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- 全ページ共通CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/common.css}"
+        href="/css/common.css"
+    >
+
+    <!-- 商品一覧画面専用CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/products.css}"
+        href="/css/products.css"
+    >
+
+    <!-- 全ページ共通JavaScript -->
+    <script
+        th:src="@{/js/common.js}"
+        src="/js/common.js"
+        defer
+    ></script>
+</head>
+
+<body class="shop-page">
+
+    <!-- =====================================================
+         ヘッダー
+    ====================================================== -->
+    <header class="shop-header">
+
+        <div class="shop-header__inner">
+
+            <!-- =============================================
+                 ブランド
+            ============================================== -->
+            <a
+                href="/webshop/products"
+                th:href="@{/webshop/products}"
+                class="brand"
+                aria-label="WebShopの商品一覧ページ"
+            >
+                <span class="brand__logo">
+                    W
+                </span>
+
+                <span class="brand__text">
+
+                    <span class="brand__name">
+                        WebShop
+                    </span>
+
+                    <span class="brand__subtext">
+                        Premium Online Store
+                    </span>
+
+                </span>
+            </a>
+
+            <!-- =============================================
+                 メインナビゲーション
+            ============================================== -->
+            <nav
+                class="shop-navigation"
+                aria-label="メインメニュー"
+            >
+
+                <!-- 商品一覧 -->
+                <a
+                    href="/webshop/products"
+                    th:href="@{/webshop/products}"
+                    class="shop-navigation__link
+                           shop-navigation__link--active"
+                    aria-current="page"
+                >
+                    <svg
+                        class="shop-navigation__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M4 3h16a2 2 0 0 1 2 2v14a2
+                               2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2
+                               2 0 0 1 2-2Zm0 2v14h16V5H4Zm3
+                               3h4v4H7V8Zm6 0h4v4h-4V8Zm-6
+                               6h4v3H7v-3Zm6 0h4v3h-4v-3Z"
+                        />
+                    </svg>
+
+                    <span class="shop-navigation__text">
+                        商品一覧
+                    </span>
+                </a>
+
+                <!-- カート -->
+                <a
+                    href="/webshop/cart"
+                    th:href="@{/webshop/cart}"
+                    class="shop-navigation__link
+                           shop-navigation__link--cart"
+                >
+                    <svg
+                        class="shop-navigation__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M7 18c-1.1 0-2 .9-2 2s.9 2 2
+                               2 2-.9 2-2-.9-2-2-2Zm10 0c-1.1
+                               0-2 .9-2 2s.9 2 2 2 2-.9
+                               2-2-.9-2-2-2ZM7.2 14h9.9c.8
+                               0 1.5-.4 1.8-1.1L22 6H6.2l-.9-2H2v2h2
+                               l3.6 7.6L6.2 16c-.7 1.2.2 2.7
+                               1.6 2.7H20v-2H7.8l1.1-2
+                               c-.5-.1-1-.3-1.7-.7Z"
+                        />
+                    </svg>
+
+                    <span class="shop-navigation__text">
+                        カート
+                    </span>
+
+                    <!--
+                        ProductControllerから渡された
+                        カート内商品の合計数量を表示する。
+                    -->
+                    <span
+                        class="shop-navigation__count"
+                        th:text="${totalQuantity}"
+                        th:attr="aria-label=${'カート内の商品数は'
+                            + totalQuantity
+                            + '点です'}"
+                    >
+                        0
+                    </span>
+                </a>
+
+                <!-- 購入履歴 -->
+                <a
+                    href="/webshop/orders"
+                    th:href="@{/webshop/orders}"
+                    class="shop-navigation__link
+                           shop-navigation__link--history"
+                >
+                    <svg
+                        class="shop-navigation__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M13 3a9 9 0 1 1-8.5
+                               6H2l3.5-3.5L9 9H6.5A6.5
+                               6.5 0 1 0 13 5.5V3Zm-1
+                               4h2v5.2l3.6 2.1-1 1.7L12
+                               13.3V7Z"
+                        />
+                    </svg>
+
+                    <span class="shop-navigation__text">
+                        購入履歴
+                    </span>
+                </a>
+
+            </nav>
+
+            <!-- =============================================
+                 ログイン中のユーザー情報
+            ============================================== -->
+            <div
+                class="shop-header__account"
+                sec:authorize="isAuthenticated()"
+            >
+
+                <div class="account-summary">
+
+                    <span class="account-summary__label">
+                        ログイン中
+                    </span>
+
+                    <span
+                        class="account-summary__name"
+                        sec:authentication="name"
+                    >
+                        user
+                    </span>
+
+                </div>
+
+                <!--
+                    Spring Securityのログアウト処理。
+                    th:actionによりCSRFトークンが自動挿入される。
+                -->
+                <form
+                    action="/logout"
+                    th:action="@{/logout}"
+                    method="post"
+                    class="logout-form"
+                >
+                    <button
+                        type="submit"
+                        class="button button--secondary"
+                    >
+                        ログアウト
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- =====================================================
+         メインコンテンツ
+    ====================================================== -->
+    <main class="shop-main">
+
+        <!-- =================================================
+             ページ上部
+        ================================================== -->
+        <section class="product-hero">
+
+            <div class="product-hero__content">
+
+                <span class="eyebrow">
+                    PRODUCT COLLECTION
+                </span>
+
+                <h1 class="product-hero__title">
+                    商品一覧
+                </h1>
+
+                <p class="product-hero__description">
+                    暮らしを豊かにするアイテムを厳選してご紹介します。
+                </p>
+
+            </div>
+
+            <!-- 表示中の商品件数 -->
+            <div
+                class="product-hero__status"
+                aria-label="表示中の商品数"
+            >
+                <span class="product-hero__status-label">
+                    AVAILABLE ITEMS
+                </span>
+
+                <strong
+                    class="product-hero__status-value"
+                    th:text="${productCount}"
+                >
+                    0
+                </strong>
+
+                <span class="product-hero__status-unit">
+                    ITEMS
+                </span>
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             カテゴリー絞り込み
+        ================================================== -->
+        <nav
+            class="category-navigation"
+            aria-label="商品カテゴリー"
+        >
+
+            <!-- 全カテゴリー -->
+            <a
+                href="/webshop/products"
+                th:href="@{/webshop/products}"
+                class="category-navigation__button"
+                th:classappend="${selectedCategory == null}
+                    ? ' category-navigation__button--active'
+                    : ''"
+                th:attr="
+                    aria-pressed=${selectedCategory == null},
+                    aria-current=${selectedCategory == null
+                        ? 'page'
+                        : null}
+                "
+            >
+                すべて
+            </a>
+
+            <!-- Category Enumからカテゴリーリンクを生成 -->
+            <a
+                th:each="category : ${categories}"
+                th:href="@{/webshop/products(
+                    category=${category.name()}
+                )}"
+                class="category-navigation__button"
+                th:classappend="${selectedCategory == category}
+                    ? ' category-navigation__button--active'
+                    : ''"
+                th:attr="
+                    aria-pressed=${selectedCategory == category},
+                    aria-current=${selectedCategory == category
+                        ? 'page'
+                        : null}
+                "
+            >
+                <span th:switch="${category.name()}">
+
+                    <span th:case="'DIGITAL'">
+                        デジタル
+                    </span>
+
+                    <span th:case="'FASHION'">
+                        ファッション
+                    </span>
+
+                    <span th:case="'LIFESTYLE'">
+                        ライフスタイル
+                    </span>
+
+                    <span
+                        th:case="*"
+                        th:text="${category.name()}"
+                    >
+                        その他
+                    </span>
+
+                </span>
+            </a>
+
+        </nav>
+
+        <!-- =================================================
+             商品一覧
+        ================================================== -->
+        <section
+            class="product-section"
+            aria-labelledby="product-list-title"
+        >
+
+            <!-- セクション見出し -->
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-heading__label">
+                        RECOMMENDED
+                    </span>
+
+                    <h2
+                        id="product-list-title"
+                        class="section-heading__title"
+                    >
+                        おすすめ商品
+                    </h2>
+
+                </div>
+
+                <!-- 全商品表示時 -->
+                <p
+                    class="section-heading__description"
+                    th:if="${selectedCategory == null}"
+                >
+                    すべての販売中商品を表示しています。
+                </p>
+
+                <!-- カテゴリー選択時 -->
+                <p
+                    class="section-heading__description"
+                    th:if="${selectedCategory != null}"
+                >
+                    <span th:switch="${selectedCategory.name()}">
+
+                        <span th:case="'DIGITAL'">
+                            デジタル
+                        </span>
+
+                        <span th:case="'FASHION'">
+                            ファッション
+                        </span>
+
+                        <span th:case="'LIFESTYLE'">
+                            ライフスタイル
+                        </span>
+
+                        <span
+                            th:case="*"
+                            th:text="${selectedCategory.name()}"
+                        >
+                            選択中
+                        </span>
+
+                    </span>
+
+                    カテゴリーの商品を表示しています。
+                </p>
+
+            </div>
+
+            <!-- =================================================
+                 商品が0件の場合
+            ================================================== -->
+            <div
+                class="product-empty"
+                th:if="${#lists.isEmpty(products)}"
+            >
+                <div
+                    class="product-empty__icon"
+                    aria-hidden="true"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M4 4h16v16H4V4Zm2 2v12h12V6H6Zm2
+                               3h8v2H8V9Zm0 4h5v2H8v-2Z"
+                        />
+                    </svg>
+                </div>
+
+                <h3 class="product-empty__title">
+                    商品が見つかりませんでした
+                </h3>
+
+                <p class="product-empty__description">
+                    選択したカテゴリーには、
+                    現在販売中の商品がありません。
+                </p>
+
+                <a
+                    href="/webshop/products"
+                    th:href="@{/webshop/products}"
+                    class="button button--secondary"
+                >
+                    すべての商品を見る
+                </a>
+            </div>
+
+            <!-- =================================================
+                 商品カード一覧
+            ================================================== -->
+            <div
+                class="product-grid"
+                th:unless="${#lists.isEmpty(products)}"
+            >
+
+                <article
+                    class="product-card"
+                    th:each="product : ${products}"
+                    th:with="
+                        hasImage=${product.imagePath != null
+                            and !#strings.isEmpty(product.imagePath)},
+                        inStock=${product.stockQuantity > 0},
+                        lowStock=${product.stockQuantity > 0
+                            and product.stockQuantity <= 5}
+                    "
+                >
+
+                    <!-- =====================================
+                         商品画像
+                    ====================================== -->
+                    <div class="product-card__media">
+
+                        <!-- 在庫切れ -->
+                        <span
+                            class="product-card__badge
+                                   product-card__badge--sold-out"
+                            th:unless="${inStock}"
+                        >
+                            SOLD OUT
+                        </span>
+
+                        <!-- 残りわずか -->
+                        <span
+                            class="product-card__badge
+                                   product-card__badge--low-stock"
+                            th:if="${lowStock}"
+                        >
+                            LOW STOCK
+                        </span>
+
+                        <!-- 在庫あり -->
+                        <span
+                            class="product-card__badge
+                                   product-card__badge--in-stock"
+                            th:if="${inStock and !lowStock}"
+                        >
+                            IN STOCK
+                        </span>
+
+                        <!--
+                            商品画像または代替画像全体を、
+                            商品詳細ページへのリンクにする。
+                        -->
+                        <a
+                            th:href="@{/webshop/products/{productId}(
+                                productId=${product.id}
+                            )}"
+                            class="product-card__media-link"
+                            th:attr="aria-label=${product.name
+                                + 'の詳細を見る'}"
+                        >
+
+                            <!-- 商品画像あり -->
+                            <img
+                                th:if="${hasImage}"
+                                th:src="${product.imagePath}"
+                                th:alt="${product.name}"
+                                class="product-card__image"
+                                loading="lazy"
+                            >
+
+                            <!-- 商品画像なし -->
+                            <div
+                                th:unless="${hasImage}"
+                                class="product-card__placeholder"
+                                aria-hidden="true"
+                            >
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M4 3h16a2 2 0 0 1 2 2v14a2
+                                           2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2
+                                           2 0 0 1 2-2Zm0 2v14h16V5H4Zm3
+                                           11 3-4 2 2 3-4 3 6H7Zm2-8a2
+                                           2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                                    />
+                                </svg>
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                    <!-- =====================================
+                         商品情報
+                    ====================================== -->
+                    <div class="product-card__body">
+
+                        <!-- カテゴリー・商品コード -->
+                        <p class="product-card__category">
+
+                            <span th:switch="${product.category.name()}">
+
+                                <span th:case="'DIGITAL'">
+                                    DIGITAL
+                                </span>
+
+                                <span th:case="'FASHION'">
+                                    FASHION
+                                </span>
+
+                                <span th:case="'LIFESTYLE'">
+                                    LIFESTYLE
+                                </span>
+
+                                <span
+                                    th:case="*"
+                                    th:text="${product.category.name()}"
+                                >
+                                    OTHER
+                                </span>
+
+                            </span>
+
+                            <span aria-hidden="true">
+                                ・
+                            </span>
+
+                            <span th:text="${product.productCode}">
+                                DIGITAL-001
+                            </span>
+
+                        </p>
+
+                        <!-- 商品名 -->
+                        <h3 class="product-card__title">
+
+                            <a
+                                th:href="@{/webshop/products/{productId}(
+                                    productId=${product.id}
+                                )}"
+                                class="product-card__title-link"
+                                th:text="${product.name}"
+                            >
+                                商品名
+                            </a>
+
+                        </h3>
+
+                        <!-- 商品説明 -->
+                        <p
+                            class="product-card__description"
+                            th:text="${product.description}"
+                        >
+                            商品の説明が表示されます。
+                        </p>
+
+                        <!-- 在庫表示 -->
+                        <p
+                            class="product-card__stock
+                                   product-card__stock--available"
+                            th:if="${inStock}"
+                        >
+                            在庫：
+
+                            <span th:text="${product.stockQuantity}">
+                                0
+                            </span>
+
+                            点
+                        </p>
+
+                        <p
+                            class="product-card__stock
+                                   product-card__stock--sold-out"
+                            th:unless="${inStock}"
+                        >
+                            現在在庫切れです
+                        </p>
+
+                        <!-- 価格・詳細リンク -->
+                        <div class="product-card__footer">
+
+                            <span
+                                class="product-card__price"
+                                th:text="${'¥'
+                                    + #numbers.formatDecimal(
+                                        product.price,
+                                        1,
+                                        'COMMA',
+                                        0,
+                                        'POINT'
+                                    )}"
+                            >
+                                ¥0
+                            </span>
+
+                            <a
+                                th:href="@{/webshop/products/{productId}(
+                                    productId=${product.id}
+                                )}"
+                                class="button button--primary"
+                                th:attr="aria-label=${product.name
+                                    + 'の詳細を見る'}"
+                            >
+                                詳細を見る
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         フッター
+    ====================================================== -->
+    <footer class="site-footer">
+
+        <p>
+            &copy;
+            <span data-current-year>2026</span>
+            WebShop. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

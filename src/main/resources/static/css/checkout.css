@@ -1,0 +1,1982 @@
+/*
+ * checkout.css
+ * WebShop 注文手続き画面専用スタイル
+ *
+ * 他画面への影響を防ぐため、
+ * 原則として .checkout-page 配下に限定して指定する。
+ */
+
+
+/* =========================================================
+   デザイン変数・ページ全体
+========================================================= */
+
+.checkout-page {
+    --checkout-primary: #596cff;
+    --checkout-primary-dark: #4656df;
+    --checkout-primary-soft: rgba(89, 108, 255, 0.1);
+
+    --checkout-accent: #7f54e8;
+
+    --checkout-success: #21866d;
+    --checkout-success-soft: rgba(47, 179, 142, 0.11);
+
+    --checkout-error: #c9465d;
+    --checkout-error-soft: rgba(220, 76, 100, 0.1);
+
+    --checkout-text: #182033;
+    --checkout-text-sub: #687188;
+    --checkout-text-muted: #8b93a6;
+
+    --checkout-border: rgba(24, 32, 51, 0.08);
+    --checkout-border-strong: rgba(24, 32, 51, 0.14);
+
+    --checkout-surface: #ffffff;
+    --checkout-surface-soft: #f8f9fd;
+    --checkout-background: #f4f6fb;
+
+    --checkout-shadow-small:
+        0 10px 28px rgba(35, 47, 82, 0.06);
+
+    --checkout-shadow-medium:
+        0 18px 48px rgba(35, 47, 82, 0.09);
+
+    --checkout-shadow-large:
+        0 28px 72px rgba(35, 47, 82, 0.12);
+
+    --checkout-radius-small: 10px;
+    --checkout-radius-medium: 18px;
+    --checkout-radius-large: 28px;
+
+    min-height: 100vh;
+    margin: 0;
+
+    color: var(--checkout-text);
+
+    background:
+        radial-gradient(
+            circle at 7% 2%,
+            rgba(89, 108, 255, 0.13),
+            transparent 32rem
+        ),
+        radial-gradient(
+            circle at 95% 9%,
+            rgba(127, 84, 232, 0.1),
+            transparent 28rem
+        ),
+        var(--checkout-background);
+
+    font-family:
+        "Noto Sans JP",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* =========================================================
+   基本リセット
+========================================================= */
+
+.checkout-page *,
+.checkout-page *::before,
+.checkout-page *::after {
+    box-sizing: border-box;
+}
+
+.checkout-page img,
+.checkout-page svg {
+    display: block;
+}
+
+.checkout-page button,
+.checkout-page input,
+.checkout-page select,
+.checkout-page textarea {
+    font: inherit;
+}
+
+.checkout-page button {
+    appearance: none;
+}
+
+.checkout-page a {
+    text-underline-offset: 3px;
+}
+
+
+/* =========================================================
+   ヘッダー
+========================================================= */
+
+.checkout-page .shop-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+
+    border-bottom: 1px solid var(--checkout-border);
+
+    background: rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.checkout-page .shop-header__inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+
+    width: min(1180px, calc(100% - 48px));
+    min-height: 78px;
+    margin: 0 auto;
+
+    gap: 28px;
+}
+
+
+/* =========================================================
+   ブランド
+========================================================= */
+
+.checkout-page .brand {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 12px;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+.checkout-page .brand:focus-visible {
+    border-radius: 14px;
+    outline: 3px solid rgba(89, 108, 255, 0.25);
+    outline-offset: 5px;
+}
+
+.checkout-page .brand__logo {
+    display: grid;
+    flex: 0 0 auto;
+
+    width: 44px;
+    height: 44px;
+
+    place-items: center;
+
+    border-radius: 14px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--checkout-primary),
+            var(--checkout-accent)
+        );
+
+    box-shadow:
+        0 10px 24px rgba(89, 108, 255, 0.28);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.checkout-page .brand__text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+
+    line-height: 1.2;
+}
+
+.checkout-page .brand__name {
+    overflow: hidden;
+
+    color: var(--checkout-text);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.checkout-page .brand__subtext {
+    margin-top: 4px;
+
+    overflow: hidden;
+
+    color: var(--checkout-text-muted);
+
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ヘッダーナビゲーション
+========================================================= */
+
+.checkout-page .checkout-header-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    gap: 6px;
+}
+
+.checkout-page .checkout-header-navigation__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 0 14px;
+
+    gap: 7px;
+
+    border-radius: 12px;
+
+    color: #697188;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        color 0.18s ease,
+        background-color 0.18s ease,
+        transform 0.18s ease;
+}
+
+.checkout-page .checkout-header-navigation__link:hover {
+    color: var(--checkout-primary);
+
+    background: var(--checkout-primary-soft);
+
+    transform: translateY(-1px);
+}
+
+.checkout-page .checkout-header-navigation__link:focus-visible {
+    outline: 3px solid rgba(89, 108, 255, 0.25);
+    outline-offset: 3px;
+}
+
+.checkout-page
+.checkout-header-navigation__link--cart {
+    color: var(--checkout-primary);
+
+    background: var(--checkout-primary-soft);
+}
+
+.checkout-page
+.checkout-header-navigation__link svg {
+    flex: 0 0 auto;
+
+    width: 18px;
+    height: 18px;
+
+    fill: currentColor;
+}
+
+.checkout-page
+.checkout-header-navigation__count {
+    display: inline-grid;
+
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+
+    place-items: center;
+
+    border-radius: 999px;
+
+    color: #ffffff;
+
+    background: var(--checkout-primary);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   アカウント情報
+========================================================= */
+
+.checkout-page .shop-header__account {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    min-width: 0;
+
+    gap: 16px;
+}
+
+.checkout-page .account-summary {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.checkout-page .account-summary__label {
+    color: var(--checkout-text-muted);
+
+    font-size: 0.7rem;
+}
+
+.checkout-page .account-summary__name {
+    display: block;
+
+    max-width: 180px;
+    overflow: hidden;
+
+    color: #2a3348;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.checkout-page .logout-form {
+    margin: 0;
+}
+
+
+/* =========================================================
+   共通ボタン
+========================================================= */
+
+.checkout-page .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0 18px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 0.83rem;
+    font-weight: 700;
+    line-height: 1;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        opacity 0.18s ease;
+}
+
+.checkout-page .button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.checkout-page .button:focus-visible {
+    outline: 3px solid rgba(89, 108, 255, 0.28);
+    outline-offset: 3px;
+}
+
+.checkout-page .button--primary {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--checkout-primary),
+            var(--checkout-accent)
+        );
+
+    box-shadow:
+        0 10px 24px rgba(89, 108, 255, 0.25);
+}
+
+.checkout-page .button--primary:hover:not(:disabled) {
+    box-shadow:
+        0 14px 30px rgba(89, 108, 255, 0.33);
+}
+
+.checkout-page .button--secondary {
+    color: #3a455f;
+
+    border-color: var(--checkout-border-strong);
+
+    background: var(--checkout-surface);
+}
+
+.checkout-page .button--secondary:hover:not(:disabled) {
+    border-color: rgba(89, 108, 255, 0.25);
+
+    color: var(--checkout-primary);
+
+    background: rgba(89, 108, 255, 0.05);
+}
+
+.checkout-page .button:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.55;
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   メイン領域
+========================================================= */
+
+.checkout-page .checkout-main {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 34px 0 86px;
+}
+
+
+/* =========================================================
+   パンくずリスト
+========================================================= */
+
+.checkout-page .breadcrumb {
+    margin-bottom: 24px;
+}
+
+.checkout-page .breadcrumb__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    margin: 0;
+    padding: 0;
+
+    gap: 10px;
+
+    list-style: none;
+}
+
+.checkout-page .breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+
+    color: var(--checkout-text-muted);
+
+    font-size: 0.8rem;
+}
+
+.checkout-page
+.breadcrumb__item
++ .breadcrumb__item::before {
+    margin-right: 10px;
+
+    color: #b2b8c7;
+
+    content: "/";
+}
+
+.checkout-page .breadcrumb__link {
+    color: var(--checkout-primary);
+
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.checkout-page .breadcrumb__link:hover {
+    text-decoration: underline;
+}
+
+.checkout-page .breadcrumb__link:focus-visible {
+    border-radius: 4px;
+    outline: 3px solid rgba(89, 108, 255, 0.22);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   ページ上部
+========================================================= */
+
+.checkout-page .checkout-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 34px;
+
+    gap: 40px;
+}
+
+.checkout-page .checkout-hero__content {
+    min-width: 0;
+}
+
+.checkout-page .checkout-hero__eyebrow {
+    display: block;
+
+    color: var(--checkout-primary);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.checkout-page .checkout-hero__title {
+    margin: 10px 0 0;
+
+    color: var(--checkout-text);
+
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+}
+
+.checkout-page .checkout-hero__description {
+    margin: 14px 0 0;
+
+    color: var(--checkout-text-sub);
+
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   注文進行状況
+========================================================= */
+
+.checkout-page .checkout-progress {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-start;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.checkout-page .checkout-progress__item {
+    position: relative;
+
+    display: flex;
+    width: 92px;
+    align-items: center;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.checkout-page
+.checkout-progress__item:not(:last-child)::after {
+    position: absolute;
+    top: 17px;
+    left: calc(50% + 22px);
+    z-index: 0;
+
+    width: calc(100% - 44px);
+    height: 2px;
+
+    background: #dfe3ee;
+
+    content: "";
+}
+
+.checkout-page
+.checkout-progress__item:first-child::after {
+    background: var(--checkout-primary);
+}
+
+.checkout-page .checkout-progress__number {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    width: 36px;
+    height: 36px;
+
+    place-items: center;
+
+    border: 2px solid #d8ddea;
+    border-radius: 50%;
+
+    color: #9299aa;
+
+    background: #ffffff;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.checkout-page
+.checkout-progress__item:first-child
+.checkout-progress__number {
+    border-color: var(--checkout-primary);
+
+    color: #ffffff;
+
+    background: var(--checkout-primary);
+}
+
+.checkout-page
+.checkout-progress__item--active
+.checkout-progress__number {
+    border-color: var(--checkout-primary);
+
+    color: var(--checkout-primary);
+
+    box-shadow:
+        0 0 0 5px rgba(89, 108, 255, 0.1);
+}
+
+.checkout-page .checkout-progress__label {
+    color: #9299aa;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.checkout-page
+.checkout-progress__item:first-child
+.checkout-progress__label,
+.checkout-page
+.checkout-progress__item--active
+.checkout-progress__label {
+    color: var(--checkout-primary);
+}
+
+
+/* =========================================================
+   業務処理エラー
+========================================================= */
+
+.checkout-page .checkout-message {
+    display: flex;
+    align-items: flex-start;
+
+    margin-bottom: 24px;
+    padding: 15px 17px;
+
+    gap: 12px;
+
+    border: 1px solid transparent;
+    border-radius: 14px;
+
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.checkout-page .checkout-message svg {
+    flex: 0 0 auto;
+
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+
+    fill: currentColor;
+}
+
+.checkout-page .checkout-message--error {
+    border-color: rgba(220, 76, 100, 0.2);
+
+    color: var(--checkout-error);
+
+    background: var(--checkout-error-soft);
+}
+
+
+/* =========================================================
+   注文フォーム全体
+========================================================= */
+
+.checkout-page .checkout-form {
+    margin: 0;
+}
+
+.checkout-page .checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 370px;
+    align-items: start;
+
+    gap: 28px;
+}
+
+.checkout-page .checkout-form__content {
+    display: grid;
+    min-width: 0;
+
+    gap: 24px;
+}
+
+
+/* =========================================================
+   入力エラー一覧
+========================================================= */
+
+.checkout-page .validation-summary {
+    padding: 20px 22px;
+
+    border: 1px solid rgba(220, 76, 100, 0.2);
+    border-radius: var(--checkout-radius-medium);
+
+    color: var(--checkout-error);
+
+    background: var(--checkout-error-soft);
+}
+
+.checkout-page .validation-summary__header {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.checkout-page .validation-summary__header svg {
+    flex: 0 0 auto;
+
+    width: 22px;
+    height: 22px;
+
+    fill: currentColor;
+}
+
+.checkout-page .validation-summary__title {
+    margin: 0;
+
+    font-size: 0.94rem;
+    font-weight: 700;
+}
+
+.checkout-page .validation-summary__list {
+    margin: 14px 0 0;
+    padding-left: 24px;
+}
+
+.checkout-page .validation-summary__list li {
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+.checkout-page
+.validation-summary__list li
++ li {
+    margin-top: 3px;
+}
+
+
+/* =========================================================
+   入力セクション
+========================================================= */
+
+.checkout-page .checkout-section {
+    padding: 30px;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: var(--checkout-radius-large);
+
+    background: rgba(255, 255, 255, 0.94);
+
+    box-shadow: var(--checkout-shadow-medium);
+}
+
+.checkout-page .checkout-section__header {
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 28px;
+
+    gap: 15px;
+}
+
+.checkout-page .checkout-section__number {
+    display: grid;
+    flex: 0 0 auto;
+
+    width: 45px;
+    height: 45px;
+
+    place-items: center;
+
+    border-radius: 14px;
+
+    color: var(--checkout-primary);
+
+    background: var(--checkout-primary-soft);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.checkout-page .checkout-section__eyebrow {
+    display: block;
+
+    color: var(--checkout-primary);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+.checkout-page .checkout-section__title {
+    margin: 6px 0 0;
+
+    color: #263047;
+
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   入力欄レイアウト
+========================================================= */
+
+.checkout-page .checkout-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 23px 20px;
+}
+
+.checkout-page .checkout-field {
+    min-width: 0;
+}
+
+.checkout-page .checkout-field--full {
+    grid-column: 1 / -1;
+}
+
+.checkout-page .checkout-field__label {
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 9px;
+
+    gap: 8px;
+
+    color: #414b63;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.checkout-page .checkout-field__required,
+.checkout-page .checkout-field__optional {
+    display: inline-flex;
+    min-height: 20px;
+    align-items: center;
+
+    padding: 0 7px;
+
+    border-radius: 999px;
+
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+
+.checkout-page .checkout-field__required {
+    color: var(--checkout-error);
+
+    background: rgba(220, 76, 100, 0.09);
+}
+
+.checkout-page .checkout-field__optional {
+    color: #737c91;
+
+    background: #eef0f6;
+}
+
+
+/* =========================================================
+   入力部品
+========================================================= */
+
+.checkout-page .checkout-field__input,
+.checkout-page .checkout-field__select,
+.checkout-page .checkout-field__textarea {
+    width: 100%;
+
+    border: 1px solid var(--checkout-border-strong);
+    border-radius: 12px;
+
+    color: #283148;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease;
+}
+
+.checkout-page .checkout-field__input,
+.checkout-page .checkout-field__select {
+    min-height: 48px;
+    padding: 0 14px;
+}
+
+.checkout-page .checkout-field__select {
+    padding-right: 42px;
+
+    cursor: pointer;
+}
+
+.checkout-page .checkout-field__textarea {
+    min-height: 130px;
+    padding: 13px 14px;
+
+    line-height: 1.75;
+
+    resize: vertical;
+}
+
+.checkout-page .checkout-field__input::placeholder,
+.checkout-page .checkout-field__textarea::placeholder {
+    color: #adb3c1;
+}
+
+.checkout-page .checkout-field__input:hover,
+.checkout-page .checkout-field__select:hover,
+.checkout-page .checkout-field__textarea:hover {
+    border-color: rgba(89, 108, 255, 0.3);
+}
+
+.checkout-page .checkout-field__input:focus,
+.checkout-page .checkout-field__select:focus,
+.checkout-page .checkout-field__textarea:focus {
+    border-color: var(--checkout-primary);
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 4px rgba(89, 108, 255, 0.13);
+}
+
+.checkout-page .checkout-field__input--error {
+    border-color: rgba(220, 76, 100, 0.7);
+
+    background: rgba(255, 249, 250, 0.95);
+}
+
+.checkout-page .checkout-field__input--error:focus {
+    border-color: var(--checkout-error);
+
+    box-shadow:
+        0 0 0 4px rgba(220, 76, 100, 0.12);
+}
+
+
+/* =========================================================
+   入力補足・エラー
+========================================================= */
+
+.checkout-page .checkout-field__help,
+.checkout-page .checkout-field__error {
+    margin: 8px 0 0;
+
+    font-size: 0.7rem;
+    line-height: 1.6;
+}
+
+.checkout-page .checkout-field__help {
+    color: var(--checkout-text-muted);
+}
+
+.checkout-page .checkout-field__error {
+    color: var(--checkout-error);
+
+    font-weight: 600;
+}
+
+.checkout-page .checkout-field__meta {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-top: 8px;
+
+    gap: 20px;
+}
+
+.checkout-page .checkout-field__meta p {
+    margin: 0;
+}
+
+.checkout-page .checkout-field__meta span {
+    flex: 0 0 auto;
+
+    color: var(--checkout-text-muted);
+
+    font-size: 0.68rem;
+}
+
+
+/* =========================================================
+   支払い方法
+========================================================= */
+
+.checkout-page .payment-methods {
+    display: grid;
+
+    gap: 12px;
+}
+
+.checkout-page .payment-methods--error {
+    padding: 10px;
+
+    border: 1px solid rgba(220, 76, 100, 0.35);
+    border-radius: 16px;
+
+    background: rgba(220, 76, 100, 0.035);
+}
+
+.checkout-page .payment-method {
+    position: relative;
+
+    display: block;
+
+    cursor: pointer;
+}
+
+.checkout-page .payment-method__input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.checkout-page .payment-method__content {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 28px;
+    align-items: center;
+
+    min-height: 88px;
+    padding: 16px 18px;
+
+    gap: 15px;
+
+    border: 1px solid var(--checkout-border-strong);
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease,
+        transform 0.18s ease;
+}
+
+.checkout-page
+.payment-method:hover
+.payment-method__content {
+    border-color: rgba(89, 108, 255, 0.32);
+
+    background: rgba(89, 108, 255, 0.025);
+
+    transform: translateY(-1px);
+}
+
+.checkout-page
+.payment-method__input:focus-visible
++ .payment-method__content {
+    outline: 3px solid rgba(89, 108, 255, 0.26);
+    outline-offset: 3px;
+}
+
+.checkout-page
+.payment-method__input:checked
++ .payment-method__content {
+    border-color: var(--checkout-primary);
+
+    background: rgba(89, 108, 255, 0.055);
+
+    box-shadow:
+        0 0 0 3px rgba(89, 108, 255, 0.09);
+}
+
+.checkout-page .payment-method__icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+
+    place-items: center;
+
+    border-radius: 14px;
+
+    color: var(--checkout-primary);
+
+    background: var(--checkout-primary-soft);
+}
+
+.checkout-page .payment-method__icon svg {
+    width: 25px;
+    height: 25px;
+
+    fill: currentColor;
+}
+
+.checkout-page .payment-method__information {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.checkout-page .payment-method__name {
+    color: #303a52;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.checkout-page .payment-method__description {
+    color: var(--checkout-text-muted);
+
+    font-size: 0.7rem;
+    line-height: 1.6;
+}
+
+.checkout-page .payment-method__check {
+    display: grid;
+
+    width: 25px;
+    height: 25px;
+
+    place-items: center;
+
+    border: 2px solid #d5dae7;
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        transform 0.18s ease;
+}
+
+.checkout-page .payment-method__check svg {
+    width: 15px;
+    height: 15px;
+
+    fill: currentColor;
+}
+
+.checkout-page
+.payment-method__input:checked
++ .payment-method__content
+.payment-method__check {
+    border-color: var(--checkout-primary);
+
+    background: var(--checkout-primary);
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   決済セキュリティ案内
+========================================================= */
+
+.checkout-page .payment-security-notice {
+    display: flex;
+    align-items: flex-start;
+
+    margin-top: 18px;
+    padding: 15px 16px;
+
+    gap: 11px;
+
+    border: 1px solid rgba(47, 179, 142, 0.17);
+    border-radius: 14px;
+
+    color: var(--checkout-success);
+
+    background: var(--checkout-success-soft);
+}
+
+.checkout-page .payment-security-notice svg {
+    flex: 0 0 auto;
+
+    width: 21px;
+    height: 21px;
+    margin-top: 1px;
+
+    fill: currentColor;
+}
+
+.checkout-page .payment-security-notice p {
+    margin: 0;
+
+    font-size: 0.72rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   注文内容サマリー
+========================================================= */
+
+.checkout-page .checkout-summary {
+    position: sticky;
+    top: 106px;
+
+    padding: 27px;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    box-shadow: var(--checkout-shadow-medium);
+}
+
+.checkout-page .checkout-summary__eyebrow {
+    display: block;
+
+    color: var(--checkout-primary);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+.checkout-page .checkout-summary__title {
+    margin: 8px 0 0;
+
+    color: #273148;
+
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   サマリー内の商品一覧
+========================================================= */
+
+.checkout-page .checkout-summary__items {
+    display: grid;
+
+    max-height: 360px;
+    margin-top: 23px;
+    padding-right: 3px;
+    overflow-y: auto;
+
+    gap: 15px;
+
+    scrollbar-width: thin;
+    scrollbar-color:
+        rgba(89, 108, 255, 0.3)
+        transparent;
+}
+
+.checkout-page
+.checkout-summary__items::-webkit-scrollbar {
+    width: 6px;
+}
+
+.checkout-page
+.checkout-summary__items::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+
+    background: rgba(89, 108, 255, 0.28);
+}
+
+.checkout-page .checkout-summary-item {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.checkout-page
+.checkout-summary-item
++ .checkout-summary-item {
+    padding-top: 15px;
+
+    border-top: 1px solid var(--checkout-border);
+}
+
+.checkout-page .checkout-summary-item__media {
+    position: relative;
+
+    display: grid;
+
+    width: 64px;
+    height: 64px;
+
+    place-items: center;
+    overflow: visible;
+
+    border: 1px solid rgba(24, 32, 51, 0.06);
+    border-radius: 14px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #ffffff,
+            #edf0fa
+        );
+}
+
+.checkout-page .checkout-summary-item__image {
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+
+    object-fit: contain;
+}
+
+.checkout-page .checkout-summary-item__placeholder {
+    display: grid;
+
+    width: 100%;
+    height: 100%;
+
+    place-items: center;
+}
+
+.checkout-page
+.checkout-summary-item__placeholder svg {
+    width: 29px;
+    height: 29px;
+
+    fill: #7885d2;
+
+    opacity: 0.72;
+}
+
+.checkout-page .checkout-summary-item__quantity {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+
+    display: grid;
+
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+
+    place-items: center;
+
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+
+    color: #ffffff;
+
+    background: var(--checkout-primary);
+
+    box-shadow:
+        0 4px 10px rgba(89, 108, 255, 0.24);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+}
+
+.checkout-page
+.checkout-summary-item__information {
+    min-width: 0;
+}
+
+.checkout-page .checkout-summary-item__name {
+    margin: 0;
+
+    overflow: hidden;
+
+    color: #39435a;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.5;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.checkout-page .checkout-summary-item__code {
+    display: block;
+
+    margin-top: 4px;
+    overflow: hidden;
+
+    color: var(--checkout-text-muted);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.62rem;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.checkout-page .checkout-summary-item__price {
+    color: #3b455c;
+
+    font-family: "Outfit", "Noto Sans JP", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   サマリー内金額
+========================================================= */
+
+.checkout-page .checkout-summary__details {
+    margin: 24px 0 0;
+    padding: 18px 0 0;
+
+    border-top: 1px solid var(--checkout-border);
+}
+
+.checkout-page .checkout-summary__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 0;
+
+    gap: 18px;
+}
+
+.checkout-page .checkout-summary__row dt {
+    color: var(--checkout-text-muted);
+
+    font-size: 0.75rem;
+}
+
+.checkout-page .checkout-summary__row dd {
+    margin: 0;
+
+    color: #4a546b;
+
+    font-size: 0.76rem;
+    font-weight: 700;
+
+    text-align: right;
+}
+
+.checkout-page .checkout-summary__shipping-free {
+    color: var(--checkout-success) !important;
+}
+
+.checkout-page .checkout-summary__total {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+
+    margin-top: 13px;
+    padding-top: 21px;
+
+    border-top: 1px solid var(--checkout-border-strong);
+
+    column-gap: 12px;
+}
+
+.checkout-page .checkout-summary__total-label {
+    align-self: center;
+
+    color: #414c65;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.checkout-page .checkout-summary__total-value {
+    color: #222c42;
+
+    font-family: "Outfit", "Noto Sans JP", sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.checkout-page .checkout-summary__tax {
+    grid-column: 2;
+
+    margin-top: 7px;
+
+    color: var(--checkout-text-muted);
+
+    font-size: 0.67rem;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   注文確定ボタン
+========================================================= */
+
+.checkout-page
+.checkout-summary__submit-button {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 24px;
+
+    gap: 9px;
+}
+
+.checkout-page
+.checkout-summary__submit-button svg {
+    width: 20px;
+    height: 20px;
+
+    fill: currentColor;
+}
+
+.checkout-page .checkout-summary__notice {
+    margin: 13px 0 0;
+
+    color: var(--checkout-text-muted);
+
+    font-size: 0.68rem;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+.checkout-page .checkout-summary__back-link {
+    display: inline-flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 18px;
+
+    gap: 7px;
+
+    color: var(--checkout-primary);
+
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.checkout-page .checkout-summary__back-link:hover {
+    text-decoration: underline;
+}
+
+.checkout-page
+.checkout-summary__back-link:focus-visible {
+    border-radius: 5px;
+    outline: 3px solid rgba(89, 108, 255, 0.22);
+    outline-offset: 3px;
+}
+
+.checkout-page .checkout-summary__back-link svg {
+    width: 17px;
+    height: 17px;
+
+    fill: currentColor;
+}
+
+
+/* =========================================================
+   フッター
+========================================================= */
+
+.checkout-page .site-footer {
+    padding: 24px;
+
+    border-top: 1px solid var(--checkout-border);
+
+    color: var(--checkout-text-muted);
+
+    background: rgba(255, 255, 255, 0.75);
+
+    text-align: center;
+}
+
+.checkout-page .site-footer p {
+    margin: 0;
+
+    font-size: 0.76rem;
+}
+
+
+/* =========================================================
+   画面幅 1100px以下
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .checkout-page .shop-header__inner {
+        gap: 18px;
+    }
+
+    .checkout-page .account-summary {
+        display: none;
+    }
+
+    .checkout-page .checkout-layout {
+        grid-template-columns: minmax(0, 1fr) 330px;
+
+        gap: 22px;
+    }
+
+    .checkout-page .checkout-section {
+        padding: 27px;
+    }
+
+    .checkout-page .checkout-summary {
+        padding: 24px;
+    }
+}
+
+
+/* =========================================================
+   タブレット
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .checkout-page .shop-header__inner,
+    .checkout-page .checkout-main {
+        width: min(100% - 36px, 760px);
+    }
+
+    .checkout-page .shop-header__inner {
+        grid-template-columns: auto 1fr auto;
+    }
+
+    .checkout-page
+    .checkout-header-navigation {
+        justify-content: flex-end;
+    }
+
+    .checkout-page
+    .checkout-header-navigation__link:first-child {
+        display: none;
+    }
+
+    .checkout-page .checkout-hero {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 25px;
+    }
+
+    .checkout-page .checkout-progress {
+        align-self: stretch;
+        justify-content: center;
+    }
+
+    .checkout-page .checkout-progress__item {
+        flex: 1 1 0;
+        max-width: 130px;
+    }
+
+    .checkout-page .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-page .checkout-summary {
+        position: static;
+    }
+
+    .checkout-page .checkout-summary__items {
+        max-height: none;
+    }
+}
+
+
+/* =========================================================
+   スマートフォン
+========================================================= */
+
+@media (max-width: 640px) {
+
+    .checkout-page .shop-header__inner {
+        width: calc(100% - 28px);
+        min-height: 68px;
+
+        gap: 10px;
+    }
+
+    .checkout-page .brand__logo {
+        width: 40px;
+        height: 40px;
+
+        border-radius: 12px;
+    }
+
+    .checkout-page .brand__subtext {
+        display: none;
+    }
+
+    .checkout-page
+    .checkout-header-navigation__link {
+        min-height: 38px;
+        padding: 0 10px;
+
+        font-size: 0.74rem;
+    }
+
+    .checkout-page
+    .checkout-header-navigation__count {
+        min-width: 21px;
+        height: 21px;
+
+        font-size: 0.62rem;
+    }
+
+    .checkout-page .shop-header__account {
+        display: none;
+    }
+
+    .checkout-page .checkout-main {
+        width: calc(100% - 28px);
+        padding: 24px 0 60px;
+    }
+
+    .checkout-page .breadcrumb {
+        margin-bottom: 20px;
+    }
+
+    .checkout-page .checkout-hero {
+        margin-bottom: 27px;
+    }
+
+    .checkout-page .checkout-progress__item {
+        width: auto;
+    }
+
+    .checkout-page
+    .checkout-progress__item:not(:last-child)::after {
+        left: calc(50% + 20px);
+
+        width: calc(100% - 40px);
+    }
+
+    .checkout-page .checkout-progress__number {
+        width: 34px;
+        height: 34px;
+    }
+
+    .checkout-page .checkout-progress__label {
+        font-size: 0.65rem;
+    }
+
+    .checkout-page .checkout-section {
+        padding: 23px 20px;
+
+        border-radius: 22px;
+    }
+
+    .checkout-page .checkout-section__header {
+        margin-bottom: 24px;
+    }
+
+    .checkout-page .checkout-section__number {
+        width: 41px;
+        height: 41px;
+
+        border-radius: 13px;
+    }
+
+    .checkout-page .checkout-section__title {
+        font-size: 1.12rem;
+    }
+
+    .checkout-page .checkout-fields {
+        grid-template-columns: 1fr;
+
+        gap: 21px;
+    }
+
+    .checkout-page .checkout-field--full {
+        grid-column: auto;
+    }
+
+    .checkout-page .payment-method__content {
+        grid-template-columns: 43px minmax(0, 1fr) 25px;
+
+        min-height: 82px;
+        padding: 14px;
+
+        gap: 12px;
+    }
+
+    .checkout-page .payment-method__icon {
+        width: 43px;
+        height: 43px;
+
+        border-radius: 12px;
+    }
+
+    .checkout-page
+    .payment-method__description {
+        font-size: 0.66rem;
+    }
+
+    .checkout-page .checkout-summary {
+        padding: 23px 20px;
+
+        border-radius: 22px;
+    }
+
+    .checkout-page
+    .checkout-summary-item {
+        grid-template-columns: 58px minmax(0, 1fr) auto;
+    }
+
+    .checkout-page
+    .checkout-summary-item__media {
+        width: 58px;
+        height: 58px;
+    }
+
+    .checkout-page
+    .checkout-summary-item__price {
+        font-size: 0.74rem;
+    }
+}
+
+
+/* =========================================================
+   小さいスマートフォン
+========================================================= */
+
+@media (max-width: 420px) {
+
+    .checkout-page .brand__text {
+        display: none;
+    }
+
+    .checkout-page .shop-header__inner {
+        grid-template-columns: auto 1fr;
+    }
+
+    .checkout-page
+    .checkout-header-navigation {
+        justify-content: flex-end;
+    }
+
+    .checkout-page
+    .checkout-header-navigation__link--cart
+    > span:not(.checkout-header-navigation__count) {
+        display: none;
+    }
+
+    .checkout-page .checkout-progress__label {
+        font-size: 0.6rem;
+    }
+
+    .checkout-page .checkout-field__meta {
+        flex-direction: column;
+
+        gap: 5px;
+    }
+
+    .checkout-page
+    .payment-method__content {
+        grid-template-columns: 40px minmax(0, 1fr) 23px;
+
+        padding: 13px 12px;
+
+        gap: 10px;
+    }
+
+    .checkout-page .payment-method__icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .checkout-page .payment-method__name {
+        font-size: 0.8rem;
+    }
+
+    .checkout-page
+    .payment-method__description {
+        line-height: 1.5;
+    }
+
+    .checkout-page
+    .checkout-summary-item {
+        grid-template-columns: 55px minmax(0, 1fr);
+    }
+
+    .checkout-page
+    .checkout-summary-item__price {
+        grid-column: 2;
+
+        margin-top: -4px;
+
+        text-align: left;
+    }
+}
+
+
+/* =========================================================
+   アニメーション軽減設定
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .checkout-page *,
+    .checkout-page *::before,
+    .checkout-page *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

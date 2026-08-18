@@ -1,0 +1,1538 @@
+/*
+ * orders.css
+ * WebShop 購入履歴画面専用スタイル
+ *
+ * 商品一覧画面と統一感を持たせつつ、
+ * 注文履歴を読みやすく確認できるレイアウトにする。
+ */
+
+
+/* =========================================================
+   ページ全体
+========================================================= */
+
+.orders-page {
+    min-height: 100vh;
+    margin: 0;
+
+    color: #182033;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(89, 108, 255, 0.12),
+            transparent 34rem
+        ),
+        radial-gradient(
+            circle at top right,
+            rgba(25, 196, 170, 0.1),
+            transparent 30rem
+        ),
+        #f6f8fc;
+
+    font-family:
+        "Noto Sans JP",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+.orders-page *,
+.orders-page *::before,
+.orders-page *::after {
+    box-sizing: border-box;
+}
+
+.orders-page button,
+.orders-page input,
+.orders-page select,
+.orders-page textarea {
+    font: inherit;
+}
+
+.orders-page img,
+.orders-page svg {
+    display: block;
+}
+
+
+/* =========================================================
+   ヘッダー
+========================================================= */
+
+.orders-page .shop-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+
+    border-bottom: 1px solid rgba(24, 32, 51, 0.08);
+
+    background: rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.orders-page .shop-header__inner {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, auto)
+        minmax(0, 1fr)
+        minmax(200px, auto);
+
+    align-items: center;
+
+    width: min(1180px, calc(100% - 48px));
+    min-height: 78px;
+    margin: 0 auto;
+
+    gap: 24px;
+}
+
+
+/* =========================================================
+   ブランド
+========================================================= */
+
+.orders-page .brand {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 12px;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+.orders-page .brand:focus-visible {
+    border-radius: 14px;
+
+    outline: 3px solid rgba(89, 108, 255, 0.24);
+    outline-offset: 4px;
+}
+
+.orders-page .brand__logo {
+    display: grid;
+    flex: 0 0 auto;
+
+    width: 44px;
+    height: 44px;
+
+    place-items: center;
+
+    border-radius: 14px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #596cff,
+            #7f54e8
+        );
+
+    box-shadow:
+        0 10px 24px rgba(89, 108, 255, 0.26);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.orders-page .brand__text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+
+    line-height: 1.2;
+}
+
+.orders-page .brand__name {
+    overflow: hidden;
+
+    color: #182033;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.orders-page .brand__subtext {
+    margin-top: 4px;
+
+    overflow: hidden;
+
+    color: #8a92a6;
+
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ヘッダーナビゲーション
+========================================================= */
+
+.orders-page .shop-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    gap: 6px;
+}
+
+.orders-page .shop-navigation__link {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0 14px;
+
+    gap: 8px;
+
+    border-radius: 13px;
+
+    color: #697188;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        color 0.18s ease,
+        background-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.orders-page .shop-navigation__link:hover {
+    color: #596cff;
+
+    background: rgba(89, 108, 255, 0.07);
+
+    transform: translateY(-1px);
+}
+
+.orders-page .shop-navigation__link:focus-visible {
+    outline: 3px solid rgba(89, 108, 255, 0.24);
+    outline-offset: 3px;
+}
+
+.orders-page .shop-navigation__link--active {
+    color: #596cff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(89, 108, 255, 0.11),
+            rgba(127, 84, 232, 0.08)
+        );
+
+    box-shadow:
+        inset 0 0 0 1px rgba(89, 108, 255, 0.08);
+}
+
+.orders-page .shop-navigation__icon {
+    flex: 0 0 auto;
+
+    width: 18px;
+    height: 18px;
+
+    fill: currentColor;
+}
+
+
+/* =========================================================
+   カート件数
+========================================================= */
+
+.orders-page .shop-navigation__link--cart {
+    padding-right: 11px;
+}
+
+.orders-page .shop-navigation__count {
+    display: inline-grid;
+    flex: 0 0 auto;
+
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+
+    place-items: center;
+
+    border-radius: 999px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #596cff,
+            #7f54e8
+        );
+
+    box-shadow:
+        0 5px 12px rgba(89, 108, 255, 0.25);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   アカウント情報
+========================================================= */
+
+.orders-page .shop-header__account {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    min-width: 0;
+
+    gap: 16px;
+}
+
+.orders-page .account-summary {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.orders-page .account-summary__label {
+    color: #9299aa;
+
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.orders-page .account-summary__name {
+    display: block;
+
+    max-width: 160px;
+    overflow: hidden;
+
+    color: #242d43;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.orders-page .logout-form {
+    margin: 0;
+}
+
+
+/* =========================================================
+   共通ボタン
+========================================================= */
+
+.orders-page .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 0 18px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        opacity 0.18s ease;
+}
+
+.orders-page .button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.orders-page .button:focus-visible {
+    outline: 3px solid rgba(89, 108, 255, 0.28);
+    outline-offset: 3px;
+}
+
+.orders-page .button--primary {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #596cff,
+            #7f54e8
+        );
+
+    box-shadow:
+        0 10px 20px rgba(89, 108, 255, 0.2);
+}
+
+.orders-page .button--primary:hover:not(:disabled) {
+    box-shadow:
+        0 14px 28px rgba(89, 108, 255, 0.3);
+}
+
+.orders-page .button--secondary {
+    color: #34405b;
+
+    border-color: rgba(52, 64, 91, 0.14);
+
+    background: #ffffff;
+}
+
+.orders-page .button--secondary:hover:not(:disabled) {
+    border-color: rgba(89, 108, 255, 0.3);
+
+    color: #4e5fe6;
+
+    background: #f7f8ff;
+}
+
+
+/* =========================================================
+   メイン領域
+========================================================= */
+
+.orders-page .orders-main {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 34px 0 80px;
+}
+
+
+/* =========================================================
+   パンくずリスト
+========================================================= */
+
+.orders-page .breadcrumb {
+    margin-bottom: 24px;
+}
+
+.orders-page .breadcrumb__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    margin: 0;
+    padding: 0;
+
+    gap: 10px;
+
+    list-style: none;
+}
+
+.orders-page .breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+
+    color: #8b93a6;
+
+    font-size: 0.8rem;
+}
+
+.orders-page
+.breadcrumb__item
++ .breadcrumb__item::before {
+    margin-right: 10px;
+
+    color: #b2b8c7;
+
+    content: "/";
+}
+
+.orders-page .breadcrumb__link {
+    color: #596cff;
+
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.orders-page .breadcrumb__link:hover {
+    text-decoration: underline;
+}
+
+.orders-page .breadcrumb__link:focus-visible {
+    border-radius: 4px;
+
+    outline: 3px solid rgba(89, 108, 255, 0.22);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   ページ上部
+========================================================= */
+
+.orders-page .orders-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 250px;
+    padding: 44px 50px;
+
+    overflow: hidden;
+
+    gap: 40px;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(243, 246, 255, 0.92)
+        );
+
+    box-shadow:
+        0 26px 70px rgba(38, 49, 84, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.orders-page .orders-hero::before {
+    position: absolute;
+    right: -90px;
+    bottom: -120px;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(89, 108, 255, 0.19),
+            rgba(25, 196, 170, 0.13)
+        );
+
+    content: "";
+
+    filter: blur(4px);
+}
+
+.orders-page .orders-hero::after {
+    position: absolute;
+    top: -90px;
+    right: 190px;
+
+    width: 180px;
+    height: 180px;
+
+    border: 1px solid rgba(89, 108, 255, 0.13);
+    border-radius: 50%;
+
+    content: "";
+}
+
+.orders-page .orders-hero__content,
+.orders-page .orders-hero__status {
+    position: relative;
+    z-index: 1;
+}
+
+.orders-page .orders-hero__eyebrow {
+    display: inline-block;
+
+    margin-bottom: 16px;
+
+    color: #596cff;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.orders-page .orders-hero__title {
+    margin: 0;
+
+    color: #182033;
+
+    font-family:
+        "Outfit",
+        "Noto Sans JP",
+        sans-serif;
+
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+}
+
+.orders-page .orders-hero__description {
+    max-width: 580px;
+    margin: 20px 0 0;
+
+    color: #697188;
+
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   注文件数
+========================================================= */
+
+.orders-page .orders-hero__status {
+    display: flex;
+    flex: 0 0 190px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    min-height: 150px;
+    padding: 24px;
+
+    border: 1px solid rgba(89, 108, 255, 0.13);
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    box-shadow:
+        0 18px 40px rgba(65, 77, 120, 0.08);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.orders-page .orders-hero__status-label {
+    color: #8b93a8;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.orders-page .orders-hero__status-value {
+    margin: 6px 0 2px;
+
+    color: #596cff;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 3.6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.orders-page .orders-hero__status-unit {
+    color: #8b93a8;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+
+/* =========================================================
+   注文履歴がない場合
+========================================================= */
+
+.orders-page .orders-empty {
+    display: flex;
+
+    min-height: 390px;
+    margin-top: 34px;
+    padding: 50px 24px;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    border: 1px solid rgba(24, 32, 51, 0.07);
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    box-shadow:
+        0 20px 48px rgba(34, 46, 80, 0.07);
+
+    text-align: center;
+}
+
+.orders-page .orders-empty__icon {
+    display: grid;
+
+    width: 82px;
+    height: 82px;
+
+    place-items: center;
+
+    border-radius: 24px;
+
+    color: #596cff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(89, 108, 255, 0.11),
+            rgba(127, 84, 232, 0.07)
+        );
+}
+
+.orders-page .orders-empty__icon svg {
+    width: 39px;
+    height: 39px;
+
+    fill: currentColor;
+}
+
+.orders-page .orders-empty__eyebrow {
+    display: block;
+
+    margin-top: 23px;
+
+    color: #596cff;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.orders-page .orders-empty__title {
+    margin: 10px 0 0;
+
+    color: #283148;
+
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.orders-page .orders-empty__description {
+    margin: 12px 0 25px;
+
+    color: #7c8498;
+
+    font-size: 0.87rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   注文一覧セクション
+========================================================= */
+
+.orders-page .orders-section {
+    margin-top: 44px;
+}
+
+.orders-page .orders-section__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 24px;
+
+    gap: 30px;
+}
+
+.orders-page .orders-section__eyebrow {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #596cff;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.orders-page .orders-section__title {
+    margin: 0;
+
+    color: #1c2539;
+
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.orders-page .orders-section__description {
+    margin: 0;
+
+    color: #8a92a5;
+
+    font-size: 0.82rem;
+}
+
+
+/* =========================================================
+   注文一覧
+========================================================= */
+
+.orders-page .orders-list {
+    display: grid;
+
+    gap: 22px;
+}
+
+
+/* =========================================================
+   注文カード
+========================================================= */
+
+.orders-page .order-card {
+    overflow: hidden;
+
+    border: 1px solid rgba(24, 32, 51, 0.07);
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    box-shadow:
+        0 18px 42px rgba(34, 46, 80, 0.07);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.orders-page .order-card:hover {
+    border-color: rgba(89, 108, 255, 0.15);
+
+    box-shadow:
+        0 24px 54px rgba(34, 46, 80, 0.11);
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   注文カードヘッダー
+========================================================= */
+
+.orders-page .order-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 26px;
+
+    gap: 24px;
+
+    border-bottom: 1px solid rgba(24, 32, 51, 0.07);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(89, 108, 255, 0.045),
+            rgba(127, 84, 232, 0.025)
+        );
+}
+
+.orders-page .order-card__identity {
+    min-width: 0;
+}
+
+.orders-page .order-card__label {
+    display: block;
+
+    color: #8b93a6;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.orders-page .order-card__number {
+    display: block;
+
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+
+    color: #283248;
+
+    font-family:
+        "Outfit",
+        monospace;
+
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+}
+
+
+/* =========================================================
+   注文状態
+========================================================= */
+
+.orders-page .order-status {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+
+    min-height: 34px;
+    padding: 0 13px;
+
+    gap: 8px;
+
+    border-radius: 999px;
+
+    color: #536078;
+
+    background: #f0f2f7;
+
+    font-size: 0.73rem;
+    font-weight: 700;
+}
+
+.orders-page .order-status__indicator {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+    box-shadow:
+        0 0 0 4px rgba(83, 96, 120, 0.09);
+}
+
+
+/* 注文受付 */
+.orders-page .order-status--received {
+    color: #596cff;
+
+    background: rgba(89, 108, 255, 0.09);
+}
+
+
+/* 処理中 */
+.orders-page .order-status--processing {
+    color: #d58a1f;
+
+    background: rgba(227, 155, 40, 0.11);
+}
+
+
+/* 発送済み */
+.orders-page .order-status--shipped {
+    color: #3b7bc4;
+
+    background: rgba(59, 123, 196, 0.1);
+}
+
+
+/* 完了 */
+.orders-page .order-status--completed {
+    color: #21866d;
+
+    background: rgba(33, 134, 109, 0.1);
+}
+
+
+/* キャンセル */
+.orders-page .order-status--cancelled {
+    color: #c9465d;
+
+    background: rgba(201, 70, 93, 0.1);
+}
+
+
+/* =========================================================
+   注文カード本文
+========================================================= */
+
+.orders-page .order-card__body {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(200px, 260px);
+
+    align-items: stretch;
+
+    padding: 26px;
+
+    gap: 30px;
+}
+
+
+/* =========================================================
+   注文情報
+========================================================= */
+
+.orders-page .order-card__details {
+    margin: 0;
+    padding: 0;
+}
+
+.orders-page .order-card__row {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    align-items: center;
+
+    padding: 11px 0;
+
+    gap: 20px;
+}
+
+.orders-page
+.order-card__row
++ .order-card__row {
+    border-top: 1px solid rgba(24, 32, 51, 0.055);
+}
+
+.orders-page .order-card__row dt {
+    color: #8a92a5;
+
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.orders-page .order-card__row dd {
+    margin: 0;
+
+    color: #414b61;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    text-align: right;
+}
+
+.orders-page .order-card__shipping-free {
+    color: #21866d !important;
+}
+
+
+/* =========================================================
+   注文合計
+========================================================= */
+
+.orders-page .order-card__total {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-direction: column;
+
+    min-height: 100%;
+
+    padding: 22px;
+
+    border: 1px solid rgba(89, 108, 255, 0.1);
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(89, 108, 255, 0.055),
+            rgba(127, 84, 232, 0.035)
+        );
+
+    text-align: right;
+}
+
+.orders-page .order-card__total-label {
+    color: #737c91;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.orders-page .order-card__total-value {
+    margin-top: 9px;
+
+    color: #222c42;
+
+    font-family:
+        "Outfit",
+        "Noto Sans JP",
+        sans-serif;
+
+    font-size: clamp(1.65rem, 3vw, 2.05rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.orders-page .order-card__total-tax {
+    margin-top: 7px;
+
+    color: #8b93a6;
+
+    font-size: 0.65rem;
+}
+
+
+/* =========================================================
+   下部ナビゲーション
+========================================================= */
+
+.orders-page .orders-footer-navigation {
+    display: flex;
+    justify-content: flex-start;
+
+    margin-top: 30px;
+}
+
+.orders-page .orders-footer-navigation__link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: #596cff;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.orders-page .orders-footer-navigation__link:hover {
+    text-decoration: underline;
+}
+
+.orders-page .orders-footer-navigation__link:focus-visible {
+    border-radius: 5px;
+
+    outline: 3px solid rgba(89, 108, 255, 0.22);
+    outline-offset: 3px;
+}
+
+.orders-page .orders-footer-navigation__link svg {
+    width: 17px;
+    height: 17px;
+
+    fill: currentColor;
+}
+
+
+/* =========================================================
+   フッター
+========================================================= */
+
+.orders-page .site-footer {
+    padding: 24px;
+
+    border-top: 1px solid rgba(24, 32, 51, 0.07);
+
+    color: #8b93a6;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    text-align: center;
+}
+
+.orders-page .site-footer p {
+    margin: 0;
+
+    font-size: 0.78rem;
+}
+
+
+/* =========================================================
+   小さめのPC
+========================================================= */
+
+@media (max-width: 1080px) {
+
+    .orders-page .shop-header__inner {
+        grid-template-columns:
+            auto
+            minmax(0, 1fr)
+            auto;
+
+        gap: 16px;
+    }
+
+    .orders-page .brand__subtext {
+        display: none;
+    }
+
+    .orders-page .account-summary {
+        display: none;
+    }
+
+    .orders-page .shop-navigation__link {
+        padding: 0 11px;
+
+        gap: 6px;
+
+        font-size: 0.75rem;
+    }
+}
+
+
+/* =========================================================
+   タブレット
+========================================================= */
+
+@media (max-width: 960px) {
+
+    .orders-page .shop-header__inner,
+    .orders-page .orders-main {
+        width: min(100% - 36px, 760px);
+    }
+
+    .orders-page .shop-header__inner {
+        grid-template-columns:
+            auto
+            minmax(0, 1fr)
+            auto;
+
+        gap: 12px;
+    }
+
+    .orders-page .shop-navigation {
+        justify-content: flex-end;
+
+        gap: 3px;
+    }
+
+    .orders-page .shop-navigation__link {
+        min-width: 42px;
+        padding: 0 9px;
+    }
+
+    .orders-page .shop-navigation__text {
+        display: none;
+    }
+
+    .orders-page .shop-navigation__icon {
+        width: 19px;
+        height: 19px;
+    }
+
+    .orders-page .shop-navigation__count {
+        min-width: 21px;
+        height: 21px;
+        padding: 0 5px;
+
+        font-size: 0.62rem;
+    }
+
+    .orders-page .orders-hero {
+        min-height: auto;
+        padding: 40px;
+    }
+
+    .orders-page .orders-hero__status {
+        flex-basis: 150px;
+        min-height: 135px;
+    }
+
+    .orders-page .orders-hero__status-value {
+        font-size: 3rem;
+    }
+
+    .orders-page .order-card__body {
+        grid-template-columns: 1fr;
+    }
+
+    .orders-page .order-card__total {
+        align-items: flex-start;
+
+        min-height: auto;
+
+        text-align: left;
+    }
+}
+
+
+/* =========================================================
+   スマートフォン
+========================================================= */
+
+@media (max-width: 640px) {
+
+    .orders-page .shop-header__inner {
+        grid-template-columns:
+            auto
+            minmax(0, 1fr)
+            auto;
+
+        width: calc(100% - 28px);
+        min-height: 68px;
+
+        gap: 8px;
+    }
+
+    .orders-page .brand__logo {
+        width: 40px;
+        height: 40px;
+
+        border-radius: 12px;
+    }
+
+    .orders-page .brand__text {
+        display: none;
+    }
+
+    .orders-page .shop-navigation {
+        justify-content: center;
+    }
+
+    .orders-page .shop-navigation__link {
+        min-width: 38px;
+        min-height: 38px;
+        padding: 0 8px;
+
+        border-radius: 11px;
+    }
+
+    .orders-page .shop-navigation__icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .orders-page .shop-navigation__link--cart {
+        padding-right: 7px;
+    }
+
+    .orders-page .shop-navigation__count {
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+
+        font-size: 0.6rem;
+    }
+
+    .orders-page .shop-header__account {
+        gap: 0;
+    }
+
+    .orders-page .account-summary {
+        display: none;
+    }
+
+    .orders-page .shop-header .button--secondary {
+        min-height: 38px;
+        padding: 0 11px;
+
+        font-size: 0.7rem;
+    }
+
+    .orders-page .orders-main {
+        width: calc(100% - 28px);
+        padding: 24px 0 56px;
+    }
+
+    .orders-page .orders-hero {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 32px 24px;
+
+        gap: 28px;
+
+        border-radius: 24px;
+    }
+
+    .orders-page .orders-hero__description {
+        margin-top: 16px;
+
+        font-size: 0.9rem;
+    }
+
+    .orders-page .orders-hero__status {
+        width: 100%;
+        min-height: 105px;
+
+        flex: none;
+        flex-direction: row;
+
+        gap: 10px;
+    }
+
+    .orders-page .orders-hero__status-value {
+        margin: 0;
+
+        font-size: 2.4rem;
+    }
+
+    .orders-page .orders-section {
+        margin-top: 34px;
+    }
+
+    .orders-page .orders-section__header {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .orders-page .order-card {
+        border-radius: 20px;
+    }
+
+    .orders-page .order-card__header {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 20px;
+
+        gap: 14px;
+    }
+
+    .orders-page .order-card__body {
+        padding: 20px;
+
+        gap: 20px;
+    }
+
+    .orders-page .order-card__row {
+        grid-template-columns: 1fr;
+
+        padding: 12px 0;
+
+        gap: 5px;
+    }
+
+    .orders-page .order-card__row dd {
+        text-align: left;
+    }
+
+    .orders-page .order-card__total {
+        padding: 19px;
+    }
+
+    .orders-page .orders-empty {
+        min-height: 340px;
+        margin-top: 28px;
+
+        border-radius: 22px;
+    }
+}
+
+
+/* =========================================================
+   小さいスマートフォン
+========================================================= */
+
+@media (max-width: 420px) {
+
+    .orders-page .shop-header__inner {
+        gap: 5px;
+    }
+
+    .orders-page .shop-navigation {
+        gap: 1px;
+    }
+
+    .orders-page .shop-navigation__link {
+        min-width: 34px;
+        min-height: 36px;
+        padding: 0 6px;
+    }
+
+    .orders-page .shop-navigation__link--cart {
+        gap: 4px;
+    }
+
+    .orders-page .shop-navigation__icon {
+        width: 17px;
+        height: 17px;
+    }
+
+    .orders-page .shop-navigation__count {
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+
+        font-size: 0.57rem;
+    }
+
+    .orders-page .shop-header .button--secondary {
+        min-height: 36px;
+        padding: 0 9px;
+
+        font-size: 0.67rem;
+    }
+
+    .orders-page .order-card__number {
+        font-size: 0.86rem;
+    }
+
+    .orders-page .order-status {
+        min-height: 31px;
+        padding: 0 11px;
+
+        font-size: 0.67rem;
+    }
+}
+
+
+/* =========================================================
+   かなり小さいスマートフォン
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .orders-page .shop-navigation__link:first-child {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   アニメーション軽減設定
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .orders-page *,
+    .orders-page *::before,
+    .orders-page *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

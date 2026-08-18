@@ -1,0 +1,1570 @@
+/*
+ * products.css
+ * WebShop 商品一覧画面専用スタイル
+ */
+
+/* =========================================================
+   ページ全体
+========================================================= */
+
+.shop-page {
+    min-height: 100vh;
+    margin: 0;
+
+    color: #182033;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(89, 108, 255, 0.12),
+            transparent 34rem
+        ),
+        radial-gradient(
+            circle at top right,
+            rgba(25, 196, 170, 0.1),
+            transparent 30rem
+        ),
+        #f6f8fc;
+
+    font-family:
+        "Noto Sans JP",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+.shop-page *,
+.shop-page *::before,
+.shop-page *::after {
+    box-sizing: border-box;
+}
+
+.shop-page button,
+.shop-page input,
+.shop-page select {
+    font: inherit;
+}
+
+
+/* =========================================================
+   ヘッダー
+========================================================= */
+
+.shop-page .shop-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+
+    border-bottom: 1px solid rgba(24, 32, 51, 0.08);
+
+    background: rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.shop-page .shop-header__inner {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, auto)
+        minmax(0, 1fr)
+        minmax(200px, auto);
+
+    align-items: center;
+
+    width: min(1180px, calc(100% - 48px));
+    min-height: 78px;
+    margin: 0 auto;
+
+    gap: 24px;
+}
+
+
+/* =========================================================
+   ブランド
+========================================================= */
+
+.shop-page .shop-header .brand {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 12px;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+.shop-page .shop-header .brand:focus-visible {
+    border-radius: 14px;
+
+    outline: 3px solid rgba(89, 108, 255, 0.24);
+    outline-offset: 4px;
+}
+
+.shop-page .shop-header .brand__logo {
+    display: grid;
+    flex: 0 0 auto;
+
+    width: 44px;
+    height: 44px;
+
+    place-items: center;
+
+    border-radius: 14px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #596cff,
+            #7f54e8
+        );
+
+    box-shadow:
+        0 10px 24px rgba(89, 108, 255, 0.26);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.shop-page .shop-header .brand__text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+
+    line-height: 1.2;
+}
+
+.shop-page .shop-header .brand__name {
+    overflow: hidden;
+
+    color: #182033;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.shop-page .shop-header .brand__subtext {
+    margin-top: 4px;
+
+    overflow: hidden;
+
+    color: #8a92a6;
+
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ヘッダーナビゲーション
+========================================================= */
+
+.shop-page .shop-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    gap: 6px;
+}
+
+.shop-page .shop-navigation__link {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0 14px;
+
+    gap: 8px;
+
+    border-radius: 13px;
+
+    color: #697188;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        color 0.18s ease,
+        background-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.shop-page .shop-navigation__link:hover {
+    color: #596cff;
+
+    background: rgba(89, 108, 255, 0.07);
+
+    transform: translateY(-1px);
+}
+
+.shop-page .shop-navigation__link:focus-visible {
+    outline: 3px solid rgba(89, 108, 255, 0.24);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   現在表示中のナビゲーション
+========================================================= */
+
+.shop-page .shop-navigation__link--active {
+    color: #596cff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(89, 108, 255, 0.11),
+            rgba(127, 84, 232, 0.08)
+        );
+
+    box-shadow:
+        inset 0 0 0 1px rgba(89, 108, 255, 0.08);
+}
+
+.shop-page .shop-navigation__link--active:hover {
+    color: #4d5ee2;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(89, 108, 255, 0.15),
+            rgba(127, 84, 232, 0.11)
+        );
+}
+
+
+/* =========================================================
+   ナビゲーションアイコン
+========================================================= */
+
+.shop-page .shop-navigation__icon {
+    flex: 0 0 auto;
+
+    width: 18px;
+    height: 18px;
+
+    fill: currentColor;
+}
+
+
+/* =========================================================
+   カート
+========================================================= */
+
+.shop-page .shop-navigation__link--cart {
+    padding-right: 11px;
+}
+
+.shop-page .shop-navigation__count {
+    display: inline-grid;
+    flex: 0 0 auto;
+
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+
+    place-items: center;
+
+    border-radius: 999px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #596cff,
+            #7f54e8
+        );
+
+    box-shadow:
+        0 5px 12px rgba(89, 108, 255, 0.25);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   購入履歴
+========================================================= */
+
+.shop-page .shop-navigation__link--history {
+    color: #687188;
+}
+
+.shop-page .shop-navigation__link--history:hover {
+    color: #596cff;
+}
+
+
+/* =========================================================
+   アカウント情報
+========================================================= */
+
+.shop-page .shop-header__account {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    min-width: 0;
+
+    gap: 16px;
+}
+
+.shop-page .account-summary {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.shop-page .account-summary__label {
+    color: #9299aa;
+
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.shop-page .account-summary__name {
+    display: block;
+
+    max-width: 160px;
+    overflow: hidden;
+
+    color: #242d43;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.shop-page .logout-form {
+    margin: 0;
+}
+
+
+/* =========================================================
+   ボタン共通
+========================================================= */
+
+.shop-page .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 0 18px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        opacity 0.18s ease;
+}
+
+.shop-page .button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.shop-page .button:focus-visible {
+    outline: 3px solid rgba(89, 108, 255, 0.28);
+    outline-offset: 3px;
+}
+
+.shop-page .button--primary {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #596cff,
+            #7f54e8
+        );
+
+    box-shadow:
+        0 10px 20px rgba(89, 108, 255, 0.2);
+}
+
+.shop-page .button--primary:hover:not(:disabled) {
+    box-shadow:
+        0 14px 28px rgba(89, 108, 255, 0.3);
+}
+
+.shop-page .button--secondary {
+    color: #34405b;
+
+    border-color: rgba(52, 64, 91, 0.14);
+
+    background: #ffffff;
+}
+
+.shop-page .button--secondary:hover:not(:disabled) {
+    border-color: rgba(89, 108, 255, 0.3);
+
+    color: #4e5fe6;
+
+    background: #f7f8ff;
+}
+
+.shop-page .button:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.52;
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   メイン領域
+========================================================= */
+
+.shop-page .shop-main {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 48px 0 80px;
+}
+
+
+/* =========================================================
+   商品ヒーロー
+========================================================= */
+
+.shop-page .product-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 270px;
+    padding: 46px 52px;
+
+    overflow: hidden;
+
+    gap: 40px;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(243, 246, 255, 0.92)
+        );
+
+    box-shadow:
+        0 26px 70px rgba(38, 49, 84, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.shop-page .product-hero::before {
+    position: absolute;
+    right: -90px;
+    bottom: -120px;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(89, 108, 255, 0.2),
+            rgba(25, 196, 170, 0.13)
+        );
+
+    content: "";
+
+    filter: blur(4px);
+}
+
+.shop-page .product-hero::after {
+    position: absolute;
+    top: -80px;
+    right: 190px;
+
+    width: 180px;
+    height: 180px;
+
+    border: 1px solid rgba(89, 108, 255, 0.13);
+    border-radius: 50%;
+
+    content: "";
+}
+
+.shop-page .product-hero__content,
+.shop-page .product-hero__status {
+    position: relative;
+    z-index: 1;
+}
+
+.shop-page .product-hero .eyebrow {
+    display: inline-block;
+
+    margin-bottom: 16px;
+
+    color: #596cff;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.shop-page .product-hero__title {
+    margin: 0;
+
+    color: #182033;
+
+    font-family:
+        "Outfit",
+        "Noto Sans JP",
+        sans-serif;
+
+    font-size: clamp(2.25rem, 5vw, 4.4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+}
+
+.shop-page .product-hero__description {
+    max-width: 580px;
+    margin: 20px 0 0;
+
+    color: #697188;
+
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.shop-page .product-hero__status {
+    display: flex;
+    flex: 0 0 190px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    min-height: 150px;
+    padding: 24px;
+
+    border: 1px solid rgba(89, 108, 255, 0.13);
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    box-shadow:
+        0 18px 40px rgba(65, 77, 120, 0.08);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.shop-page .product-hero__status-label {
+    color: #8b93a8;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.shop-page .product-hero__status-value {
+    margin: 6px 0 2px;
+
+    color: #596cff;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 3.6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.shop-page .product-hero__status-unit {
+    color: #8b93a8;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+
+/* =========================================================
+   カテゴリー
+========================================================= */
+
+.shop-page .category-navigation {
+    display: flex;
+    align-items: center;
+
+    margin: 34px 0 50px;
+    padding: 6px;
+
+    overflow-x: auto;
+
+    gap: 8px;
+
+    border: 1px solid rgba(24, 32, 51, 0.07);
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.74);
+
+    box-shadow:
+        0 12px 30px rgba(34, 46, 80, 0.05);
+
+    scrollbar-width: none;
+}
+
+.shop-page .category-navigation::-webkit-scrollbar {
+    display: none;
+}
+
+.shop-page .category-navigation__button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 10px 22px;
+
+    border: none;
+    border-radius: 12px;
+
+    color: #737b90;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        color 0.18s ease,
+        background-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+}
+
+.shop-page .category-navigation__button:hover {
+    color: #4f5fdd;
+
+    background: rgba(89, 108, 255, 0.07);
+}
+
+.shop-page .category-navigation__button:focus-visible {
+    outline: 3px solid rgba(89, 108, 255, 0.24);
+    outline-offset: 2px;
+}
+
+.shop-page .category-navigation__button--active {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #596cff,
+            #7f54e8
+        );
+
+    box-shadow:
+        0 8px 18px rgba(89, 108, 255, 0.22);
+}
+
+.shop-page .category-navigation__button--active:hover {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #596cff,
+            #7f54e8
+        );
+}
+
+
+/* =========================================================
+   セクション見出し
+========================================================= */
+
+.shop-page .product-section {
+    width: 100%;
+}
+
+.shop-page .section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 26px;
+
+    gap: 30px;
+}
+
+.shop-page .section-heading__label {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #596cff;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.shop-page .section-heading__title {
+    margin: 0;
+
+    color: #1c2539;
+
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.shop-page .section-heading__description {
+    margin: 0;
+
+    color: #8a92a5;
+
+    font-size: 0.84rem;
+}
+
+
+/* =========================================================
+   商品グリッド
+========================================================= */
+
+.shop-page .product-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+
+/* =========================================================
+   商品カード
+========================================================= */
+
+.shop-page .product-card {
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    flex-direction: column;
+
+    border: 1px solid rgba(24, 32, 51, 0.07);
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    box-shadow:
+        0 18px 42px rgba(34, 46, 80, 0.07);
+
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.shop-page .product-card:hover {
+    border-color: rgba(89, 108, 255, 0.17);
+
+    box-shadow:
+        0 26px 54px rgba(34, 46, 80, 0.13);
+
+    transform: translateY(-6px);
+}
+
+
+/* =========================================================
+   商品画像
+========================================================= */
+
+.shop-page .product-card__media {
+    position: relative;
+
+    display: grid;
+
+    min-height: 230px;
+
+    place-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(255, 255, 255, 0.96),
+            rgba(234, 238, 253, 0.86)
+        );
+}
+
+.shop-page .product-card__media::before {
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    border: 1px solid rgba(89, 108, 255, 0.13);
+    border-radius: 50%;
+
+    content: "";
+}
+
+.shop-page .product-card__media::after {
+    position: absolute;
+
+    width: 95px;
+    height: 95px;
+
+    border-radius: 50%;
+
+    background: rgba(89, 108, 255, 0.08);
+
+    content: "";
+
+    filter: blur(4px);
+}
+
+.shop-page .product-card__badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 3;
+
+    display: inline-flex;
+    min-height: 27px;
+    align-items: center;
+
+    padding: 0 11px;
+
+    border-radius: 999px;
+
+    color: #ffffff;
+
+    background: #596cff;
+
+    box-shadow:
+        0 8px 16px rgba(89, 108, 255, 0.22);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.shop-page .product-card__placeholder {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    width: 104px;
+    height: 104px;
+
+    place-items: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    box-shadow:
+        0 18px 34px rgba(57, 71, 119, 0.11),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition: transform 0.22s ease;
+}
+
+.shop-page
+.product-card:hover
+.product-card__placeholder {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+.shop-page .product-card__placeholder svg {
+    width: 50px;
+    height: 50px;
+
+    fill: #596cff;
+}
+
+
+/* =========================================================
+   商品情報
+========================================================= */
+
+.shop-page .product-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    padding: 24px;
+}
+
+.shop-page .product-card__category {
+    margin: 0;
+
+    color: #777f94;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.shop-page .product-card__title {
+    margin: 10px 0 0;
+
+    color: #202940;
+
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.shop-page .product-card__description {
+    margin: 12px 0 0;
+
+    color: #737b8f;
+
+    font-size: 0.86rem;
+    line-height: 1.8;
+}
+
+.shop-page .product-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: auto;
+    padding-top: 24px;
+
+    gap: 16px;
+}
+
+.shop-page .product-card__price {
+    color: #1e273c;
+
+    font-family:
+        "Outfit",
+        "Noto Sans JP",
+        sans-serif;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.shop-page .product-card__footer .button {
+    min-height: 38px;
+    padding: 0 15px;
+
+    font-size: 0.78rem;
+}
+
+
+/* =========================================================
+   商品詳細ページへのリンク
+========================================================= */
+
+.shop-page .product-card__media-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: grid;
+
+    place-items: center;
+
+    color: inherit;
+
+    text-decoration: none;
+}
+
+.shop-page .product-card__media-link:focus-visible {
+    outline: 3px solid rgba(89, 108, 255, 0.32);
+    outline-offset: -5px;
+}
+
+.shop-page .product-card__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-height: 230px;
+    padding: 28px;
+
+    object-fit: contain;
+
+    transition: transform 0.22s ease;
+}
+
+.shop-page
+.product-card:hover
+.product-card__image {
+    transform: scale(1.04);
+}
+
+.shop-page .product-card__title-link {
+    color: inherit;
+
+    text-decoration: none;
+
+    transition: color 0.18s ease;
+}
+
+.shop-page .product-card__title-link:hover {
+    color: #596cff;
+}
+
+.shop-page .product-card__title-link:focus-visible {
+    border-radius: 4px;
+
+    outline: 3px solid rgba(89, 108, 255, 0.22);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   在庫表示
+========================================================= */
+
+.shop-page .product-card__stock {
+    margin: 14px 0 0;
+
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.shop-page .product-card__stock--available {
+    color: #21866d;
+}
+
+.shop-page .product-card__stock--sold-out {
+    color: #c9465d;
+}
+
+.shop-page .product-card__badge--in-stock {
+    background: #596cff;
+}
+
+.shop-page .product-card__badge--low-stock {
+    background: #e39b28;
+}
+
+.shop-page .product-card__badge--sold-out {
+    background: #dc4c64;
+}
+
+
+/* =========================================================
+   商品が存在しない場合
+========================================================= */
+
+.shop-page .product-empty {
+    display: flex;
+
+    min-height: 320px;
+    padding: 48px 24px;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    border: 1px solid rgba(24, 32, 51, 0.07);
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 18px 42px rgba(34, 46, 80, 0.06);
+
+    text-align: center;
+}
+
+.shop-page .product-empty__icon {
+    display: grid;
+
+    width: 76px;
+    height: 76px;
+
+    place-items: center;
+
+    border-radius: 22px;
+
+    background: rgba(89, 108, 255, 0.09);
+}
+
+.shop-page .product-empty__icon svg {
+    width: 36px;
+    height: 36px;
+
+    fill: #596cff;
+}
+
+.shop-page .product-empty__title {
+    margin: 22px 0 0;
+
+    color: #283148;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.shop-page .product-empty__description {
+    margin: 10px 0 24px;
+
+    color: #7c8498;
+
+    font-size: 0.86rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   フッター
+========================================================= */
+
+.shop-page .site-footer {
+    padding: 24px;
+
+    border-top: 1px solid rgba(24, 32, 51, 0.07);
+
+    color: #8b93a6;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    text-align: center;
+}
+
+.shop-page .site-footer p {
+    margin: 0;
+
+    font-size: 0.78rem;
+}
+
+
+/* =========================================================
+   小さめのPC・タブレット
+========================================================= */
+
+@media (max-width: 1080px) {
+
+    .shop-page .shop-header__inner {
+        grid-template-columns:
+            auto
+            minmax(0, 1fr)
+            auto;
+
+        gap: 16px;
+    }
+
+    .shop-page .brand__subtext {
+        display: none;
+    }
+
+    .shop-page .account-summary {
+        display: none;
+    }
+
+    .shop-page .shop-navigation__link {
+        padding: 0 11px;
+
+        gap: 6px;
+
+        font-size: 0.75rem;
+    }
+}
+
+
+/* =========================================================
+   タブレット
+========================================================= */
+
+@media (max-width: 960px) {
+
+    .shop-page .shop-header__inner,
+    .shop-page .shop-main {
+        width: min(100% - 36px, 760px);
+    }
+
+    .shop-page .shop-header__inner {
+        grid-template-columns:
+            auto
+            minmax(0, 1fr)
+            auto;
+
+        gap: 12px;
+    }
+
+    .shop-page .shop-navigation {
+        justify-content: flex-end;
+
+        gap: 3px;
+    }
+
+    .shop-page .shop-navigation__link {
+        min-width: 42px;
+        padding: 0 9px;
+    }
+
+    .shop-page .shop-navigation__text {
+        display: none;
+    }
+
+    .shop-page .shop-navigation__icon {
+        width: 19px;
+        height: 19px;
+    }
+
+    .shop-page .shop-navigation__count {
+        min-width: 21px;
+        height: 21px;
+        padding: 0 5px;
+
+        font-size: 0.62rem;
+    }
+
+    .shop-page .product-hero {
+        min-height: auto;
+        padding: 40px;
+    }
+
+    .shop-page .product-hero__status {
+        flex-basis: 150px;
+        min-height: 135px;
+    }
+
+    .shop-page .product-hero__status-value {
+        font-size: 3rem;
+    }
+
+    .shop-page .product-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .shop-page .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 10px;
+    }
+}
+
+
+/* =========================================================
+   スマートフォン
+========================================================= */
+
+@media (max-width: 640px) {
+
+    .shop-page .shop-header__inner {
+        grid-template-columns:
+            auto
+            minmax(0, 1fr)
+            auto;
+
+        width: calc(100% - 28px);
+        min-height: 68px;
+
+        gap: 8px;
+    }
+
+    .shop-page .shop-header .brand__logo {
+        width: 40px;
+        height: 40px;
+
+        border-radius: 12px;
+    }
+
+    .shop-page .shop-header .brand__text {
+        display: none;
+    }
+
+    .shop-page .shop-navigation {
+        justify-content: center;
+    }
+
+    .shop-page .shop-navigation__link {
+        min-width: 38px;
+        min-height: 38px;
+        padding: 0 8px;
+
+        border-radius: 11px;
+    }
+
+    .shop-page .shop-navigation__icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .shop-page .shop-navigation__link--cart {
+        padding-right: 7px;
+    }
+
+    .shop-page .shop-navigation__count {
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+
+        font-size: 0.6rem;
+    }
+
+    .shop-page .shop-header__account {
+        gap: 0;
+    }
+
+    .shop-page .account-summary {
+        display: none;
+    }
+
+    .shop-page .shop-header .button--secondary {
+        min-height: 38px;
+        padding: 0 11px;
+
+        font-size: 0.7rem;
+    }
+
+    .shop-page .shop-main {
+        width: calc(100% - 28px);
+        padding: 28px 0 56px;
+    }
+
+    .shop-page .product-hero {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 32px 24px;
+
+        gap: 28px;
+
+        border-radius: 24px;
+    }
+
+    .shop-page .product-hero__description {
+        margin-top: 16px;
+
+        font-size: 0.9rem;
+    }
+
+    .shop-page .product-hero__status {
+        width: 100%;
+        min-height: 105px;
+
+        flex: none;
+        flex-direction: row;
+
+        gap: 10px;
+    }
+
+    .shop-page .product-hero__status-value {
+        margin: 0;
+
+        font-size: 2.4rem;
+    }
+
+    .shop-page .category-navigation {
+        margin: 24px 0 38px;
+
+        border-radius: 15px;
+    }
+
+    .shop-page .category-navigation__button {
+        min-height: 40px;
+        padding: 0 17px;
+    }
+
+    .shop-page .section-heading {
+        margin-bottom: 20px;
+    }
+
+    .shop-page .section-heading__description {
+        line-height: 1.7;
+    }
+
+    .shop-page .product-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .shop-page .product-card {
+        border-radius: 21px;
+    }
+
+    .shop-page .product-card__media {
+        min-height: 205px;
+    }
+
+    .shop-page .product-card__body {
+        padding: 22px;
+    }
+}
+
+
+/* =========================================================
+   小さいスマートフォン
+========================================================= */
+
+@media (max-width: 420px) {
+
+    .shop-page .shop-header__inner {
+        grid-template-columns:
+            auto
+            minmax(0, 1fr)
+            auto;
+
+        gap: 5px;
+    }
+
+    .shop-page .shop-navigation {
+        gap: 1px;
+    }
+
+    .shop-page .shop-navigation__link {
+        min-width: 34px;
+        min-height: 36px;
+        padding: 0 6px;
+    }
+
+    .shop-page .shop-navigation__link--cart {
+        gap: 4px;
+    }
+
+    .shop-page .shop-navigation__icon {
+        width: 17px;
+        height: 17px;
+    }
+
+    .shop-page .shop-navigation__count {
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+
+        font-size: 0.57rem;
+    }
+
+    .shop-page .shop-header .button--secondary {
+        min-height: 36px;
+        padding: 0 9px;
+
+        font-size: 0.67rem;
+    }
+
+    .shop-page .product-card__footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .shop-page .product-card__footer .button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   かなり小さいスマートフォン
+========================================================= */
+
+@media (max-width: 360px) {
+
+    /*
+     * 画面幅が非常に小さい場合は、
+     * 商品一覧アイコンを非表示にして
+     * カート・履歴・ログアウトを優先する。
+     */
+    .shop-page
+    .shop-navigation__link--active {
+        display: none;
+    }
+
+    .shop-page .shop-header__inner {
+        grid-template-columns:
+            auto
+            minmax(0, 1fr)
+            auto;
+    }
+}
+
+
+/* =========================================================
+   アニメーションを減らす設定
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shop-page *,
+    .shop-page *::before,
+    .shop-page *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

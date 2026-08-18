@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="ユーザーIDの入力エラーが発生しました。"
+    >
+
+    <title>ユーザーID入力エラー | WebShop</title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- 共通CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/common.css}"
+        href="/css/common.css"
+    >
+
+    <!-- registid専用CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/registid.css}"
+        href="/css/registid.css"
+    >
+
+    <!-- 共通JS -->
+    <script
+        th:src="@{/js/common.js}"
+        src="/js/common.js"
+        defer
+    ></script>
+
+    <!-- registid専用JS -->
+    <script
+        th:src="@{/js/registid.js}"
+        src="/js/registid.js"
+        defer
+    ></script>
+
+</head>
+
+<body class="result-page">
+
+    <!-- 背景装飾 -->
+    <div class="background-decoration" aria-hidden="true">
+        <div
+            class="background-decoration__circle background-decoration__circle--one"
+        ></div>
+
+        <div
+            class="background-decoration__circle background-decoration__circle--two"
+        ></div>
+
+        <div class="background-decoration__grid"></div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <div class="site-header__inner">
+
+            <a
+                href="/webshop"
+                th:href="@{/webshop}"
+                class="brand"
+                aria-label="WebShopトップページ"
+            >
+                <span class="brand__logo">W</span>
+
+                <span class="brand__text">
+                    <span class="brand__name">
+                        WebShop
+                    </span>
+
+                    <span class="brand__subtext">
+                        Premium Online Store
+                    </span>
+                </span>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- メイン -->
+    <main class="result-layout">
+
+        <section
+            class="result-card result-card--error"
+            data-animate="fade-up"
+        >
+
+            <!-- エラーアイコン -->
+            <div
+                class="result-icon result-icon--error"
+                aria-hidden="true"
+            >
+                ⚠️
+            </div>
+
+            <!-- タイトル -->
+            <div class="result-card__header">
+
+                <span class="result-card__label">
+                    REGISTRATION ERROR
+                </span>
+
+                <h1>
+                    ユーザーID入力エラー
+                </h1>
+
+                <p>
+                    新規登録に必要な情報が入力されていません。
+                </p>
+
+            </div>
+
+            <!-- メッセージ -->
+            <div class="result-message">
+
+                <p class="result-message__warning">
+                    ユーザーIDが入力されていません。
+                </p>
+
+                <p>
+                    ユーザーIDを入力して、
+                    もう一度新規登録を行ってください。
+                </p>
+
+            </div>
+
+            <!-- ボタン -->
+            <div class="result-actions">
+
+                <a
+                    href="/webshop/register"
+                    th:href="@{/webshop/register}"
+                    class="button button--primary"
+                >
+                    <span>新規登録画面へ戻る</span>
+                </a>
+
+            </div>
+
+            <!-- 補足 -->
+            <p class="result-note">
+                WebShop Registration System
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="site-footer">
+        <p>
+            &copy;
+            <span data-current-year>2026</span>
+            WebShop. All rights reserved.
+        </p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html
+    lang="ja"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="WebShopの購入履歴ページです。"
+    >
+
+    <title>購入履歴 | WebShop</title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- 全ページ共通CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/common.css}"
+        href="/css/common.css"
+    >
+
+    <!-- 購入履歴画面専用CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/orders.css}"
+        href="/css/orders.css"
+    >
+
+    <!-- 全ページ共通JavaScript -->
+    <script
+        th:src="@{/js/common.js}"
+        src="/js/common.js"
+        defer
+    ></script>
+</head>
+
+<body class="orders-page">
+
+    <!-- =====================================================
+         ヘッダー
+    ====================================================== -->
+    <header class="shop-header">
+
+        <div class="shop-header__inner">
+
+            <!-- =============================================
+                 ブランド
+            ============================================== -->
+            <a
+                href="/webshop/products"
+                th:href="@{/webshop/products}"
+                class="brand"
+                aria-label="WebShopの商品一覧ページへ移動"
+            >
+                <span class="brand__logo">
+                    W
+                </span>
+
+                <span class="brand__text">
+
+                    <span class="brand__name">
+                        WebShop
+                    </span>
+
+                    <span class="brand__subtext">
+                        Premium Online Store
+                    </span>
+
+                </span>
+            </a>
+
+            <!-- =============================================
+                 メインナビゲーション
+            ============================================== -->
+            <nav
+                class="shop-navigation"
+                aria-label="メインメニュー"
+            >
+
+                <!-- 商品一覧 -->
+                <a
+                    href="/webshop/products"
+                    th:href="@{/webshop/products}"
+                    class="shop-navigation__link"
+                >
+                    <svg
+                        class="shop-navigation__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M4 3h16a2 2 0 0 1 2 2v14a2
+                               2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2
+                               2 0 0 1 2-2Zm0 2v14h16V5H4Zm3
+                               3h4v4H7V8Zm6 0h4v4h-4V8Zm-6
+                               6h4v3H7v-3Zm6 0h4v3h-4v-3Z"
+                        />
+                    </svg>
+
+                    <span class="shop-navigation__text">
+                        商品一覧
+                    </span>
+                </a>
+
+                <!-- カート -->
+                <a
+                    href="/webshop/cart"
+                    th:href="@{/webshop/cart}"
+                    class="shop-navigation__link
+                           shop-navigation__link--cart"
+                >
+                    <svg
+                        class="shop-navigation__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M7 18c-1.1 0-2 .9-2 2s.9 2 2
+                               2 2-.9 2-2-.9-2-2-2Zm10 0c-1.1
+                               0-2 .9-2 2s.9 2 2 2 2-.9
+                               2-2-.9-2-2-2ZM7.2 14h9.9c.8
+                               0 1.5-.4 1.8-1.1L22 6H6.2l-.9-2H2v2h2
+                               l3.6 7.6L6.2 16c-.7 1.2.2 2.7
+                               1.6 2.7H20v-2H7.8l1.1-2
+                               c-.5-.1-1-.3-1.7-.7Z"
+                        />
+                    </svg>
+
+                    <span class="shop-navigation__text">
+                        カート
+                    </span>
+
+                    <span
+                        class="shop-navigation__count"
+                        th:text="${totalQuantity}"
+                        th:attr="aria-label=${'カート内の商品数は'
+                            + totalQuantity
+                            + '点です'}"
+                    >
+                        0
+                    </span>
+                </a>
+
+                <!-- 購入履歴 -->
+                <a
+                    href="/webshop/orders"
+                    th:href="@{/webshop/orders}"
+                    class="shop-navigation__link
+                           shop-navigation__link--active"
+                    aria-current="page"
+                >
+                    <svg
+                        class="shop-navigation__icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path
+                            d="M13 3a9 9 0 1 1-8.5
+                               6H2l3.5-3.5L9 9H6.5A6.5
+                               6.5 0 1 0 13 5.5V3Zm-1
+                               4h2v5.2l3.6 2.1-1 1.7L12
+                               13.3V7Z"
+                        />
+                    </svg>
+
+                    <span class="shop-navigation__text">
+                        購入履歴
+                    </span>
+                </a>
+
+            </nav>
+
+            <!-- =============================================
+                 ログイン中のユーザー
+            ============================================== -->
+            <div
+                class="shop-header__account"
+                sec:authorize="isAuthenticated()"
+            >
+
+                <div class="account-summary">
+
+                    <span class="account-summary__label">
+                        ログイン中
+                    </span>
+
+                    <span
+                        class="account-summary__name"
+                        sec:authentication="name"
+                    >
+                        user
+                    </span>
+
+                </div>
+
+                <form
+                    action="/logout"
+                    th:action="@{/logout}"
+                    method="post"
+                    class="logout-form"
+                >
+                    <button
+                        type="submit"
+                        class="button button--secondary"
+                    >
+                        ログアウト
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- =====================================================
+         メインコンテンツ
+    ====================================================== -->
+    <main class="orders-main">
+
+        <!-- パンくずリスト -->
+        <nav
+            class="breadcrumb"
+            aria-label="パンくずリスト"
+        >
+            <ol class="breadcrumb__list">
+
+                <li class="breadcrumb__item">
+
+                    <a
+                        href="/webshop/products"
+                        th:href="@{/webshop/products}"
+                        class="breadcrumb__link"
+                    >
+                        商品一覧
+                    </a>
+
+                </li>
+
+                <li
+                    class="breadcrumb__item"
+                    aria-current="page"
+                >
+                    購入履歴
+                </li>
+
+            </ol>
+        </nav>
+
+        <!-- =================================================
+             ページ上部
+        ================================================== -->
+        <section class="orders-hero">
+
+            <div class="orders-hero__content">
+
+                <span class="orders-hero__eyebrow">
+                    ORDER HISTORY
+                </span>
+
+                <h1 class="orders-hero__title">
+                    購入履歴
+                </h1>
+
+                <p class="orders-hero__description">
+                    これまでにWebShopで注文した商品の履歴を確認できます。
+                </p>
+
+            </div>
+
+            <!-- 注文件数 -->
+            <div
+                class="orders-hero__status"
+                aria-label="注文履歴件数"
+            >
+                <span class="orders-hero__status-label">
+                    TOTAL ORDERS
+                </span>
+
+                <strong
+                    class="orders-hero__status-value"
+                    th:text="${orderCount}"
+                >
+                    0
+                </strong>
+
+                <span class="orders-hero__status-unit">
+                    ORDERS
+                </span>
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             注文履歴が存在しない場合
+        ================================================== -->
+        <section
+            class="orders-empty"
+            th:if="${#lists.isEmpty(orders)}"
+            aria-labelledby="orders-empty-title"
+        >
+
+            <div
+                class="orders-empty__icon"
+                aria-hidden="true"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M13 3a9 9 0 1 1-8.5
+                           6H2l3.5-3.5L9 9H6.5A6.5
+                           6.5 0 1 0 13 5.5V3Zm-1
+                           4h2v5.2l3.6 2.1-1 1.7L12
+                           13.3V7Z"
+                    />
+                </svg>
+            </div>
+
+            <span class="orders-empty__eyebrow">
+                NO ORDERS YET
+            </span>
+
+            <h2
+                id="orders-empty-title"
+                class="orders-empty__title"
+            >
+                まだ購入履歴がありません
+            </h2>
+
+            <p class="orders-empty__description">
+                商品を購入すると、こちらに注文履歴が表示されます。
+            </p>
+
+            <a
+                href="/webshop/products"
+                th:href="@{/webshop/products}"
+                class="button button--primary
+                       orders-empty__button"
+            >
+                商品を見る
+            </a>
+
+        </section>
+
+        <!-- =================================================
+             注文履歴
+        ================================================== -->
+        <section
+            class="orders-section"
+            th:unless="${#lists.isEmpty(orders)}"
+            aria-labelledby="orders-list-title"
+        >
+
+            <!-- セクション見出し -->
+            <div class="orders-section__header">
+
+                <div>
+
+                    <span class="orders-section__eyebrow">
+                        YOUR ORDERS
+                    </span>
+
+                    <h2
+                        id="orders-list-title"
+                        class="orders-section__title"
+                    >
+                        注文一覧
+                    </h2>
+
+                </div>
+
+                <p class="orders-section__description">
+                    新しい注文から順番に表示しています。
+                </p>
+
+            </div>
+
+            <!-- =================================================
+                 各注文
+            ================================================== -->
+            <div class="orders-list">
+
+                <article
+                    class="order-card"
+                    th:each="order : ${orders}"
+                >
+
+                    <!-- =====================================
+                         注文カード上部
+                    ====================================== -->
+                    <header class="order-card__header">
+
+                        <div class="order-card__identity">
+
+                            <span class="order-card__label">
+                                ORDER NUMBER
+                            </span>
+
+                            <strong
+                                class="order-card__number"
+                                th:text="${order.orderNumber}"
+                            >
+                                WS-20260730120000-ABCDEFGHIJ
+                            </strong>
+
+                        </div>
+
+                        <!-- 注文状態 -->
+                        <span
+                            class="order-status"
+                            th:classappend="${' order-status--'
+                                + #strings.toLowerCase(
+                                    order.status.name()
+                                )}"
+                        >
+
+                            <span
+                                class="order-status__indicator"
+                                aria-hidden="true"
+                            ></span>
+
+                            <span
+                                th:text="${order.status.displayName}"
+                            >
+                                注文受付
+                            </span>
+
+                        </span>
+
+                    </header>
+
+                    <!-- =====================================
+                         注文情報
+                    ====================================== -->
+                    <div class="order-card__body">
+
+                        <dl class="order-card__details">
+
+                            <!-- 注文日時 -->
+                            <div class="order-card__row">
+
+                                <dt>
+                                    注文日時
+                                </dt>
+
+                                <dd
+                                    th:text="${#temporals.format(
+                                        order.createdAt,
+                                        'yyyy年M月d日 HH:mm'
+                                    )}"
+                                >
+                                    2026年7月30日 14:00
+                                </dd>
+
+                            </div>
+
+                            <!-- お届け先名 -->
+                            <div class="order-card__row">
+
+                                <dt>
+                                    お届け先名
+                                </dt>
+
+                                <dd>
+                                    <span
+                                        th:text="${order.recipientName}"
+                                    >
+                                        山田 太郎
+                                    </span>
+                                    様
+                                </dd>
+
+                            </div>
+
+                            <!-- 支払い方法 -->
+                            <div class="order-card__row">
+
+                                <dt>
+                                    支払い方法
+                                </dt>
+
+                                <dd
+                                    th:text="${order.paymentMethod.displayName}"
+                                >
+                                    クレジットカード
+                                </dd>
+
+                            </div>
+
+                            <!-- 商品合計 -->
+                            <div class="order-card__row">
+
+                                <dt>
+                                    商品合計
+                                </dt>
+
+                                <dd
+                                    th:text="${'¥'
+                                        + #numbers.formatDecimal(
+                                            order.subtotal,
+                                            1,
+                                            'COMMA',
+                                            0,
+                                            'POINT'
+                                        )}"
+                                >
+                                    ¥0
+                                </dd>
+
+                            </div>
+
+                            <!-- 送料 -->
+                            <div class="order-card__row">
+
+                                <dt>
+                                    送料
+                                </dt>
+
+                                <dd
+                                    class="order-card__shipping-free"
+                                    th:if="${order.shippingFee.signum() == 0}"
+                                >
+                                    無料
+                                </dd>
+
+                                <dd
+                                    th:unless="${order.shippingFee.signum() == 0}"
+                                    th:text="${'¥'
+                                        + #numbers.formatDecimal(
+                                            order.shippingFee,
+                                            1,
+                                            'COMMA',
+                                            0,
+                                            'POINT'
+                                        )}"
+                                >
+                                    ¥0
+                                </dd>
+
+                            </div>
+
+                        </dl>
+
+                        <!-- =================================
+                             注文合計
+                        ================================== -->
+                        <div class="order-card__total">
+
+                            <span class="order-card__total-label">
+                                注文合計
+                            </span>
+
+                            <strong
+                                class="order-card__total-value"
+                                th:text="${'¥'
+                                    + #numbers.formatDecimal(
+                                        order.totalAmount,
+                                        1,
+                                        'COMMA',
+                                        0,
+                                        'POINT'
+                                    )}"
+                            >
+                                ¥0
+                            </strong>
+
+                            <span class="order-card__total-tax">
+                                税込
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- 商品一覧へ戻る -->
+        <div class="orders-footer-navigation">
+
+            <a
+                href="/webshop/products"
+                th:href="@{/webshop/products}"
+                class="orders-footer-navigation__link"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="m11 5-7 7 7 7 1.4-1.4L7.8
+                           13H20v-2H7.8l4.6-4.6L11 5Z"
+                    />
+                </svg>
+
+                <span>
+                    商品一覧へ戻る
+                </span>
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- =====================================================
+         フッター
+    ====================================================== -->
+    <footer class="site-footer">
+
+        <p>
+            &copy;
+            <span data-current-year>2026</span>
+            WebShop. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

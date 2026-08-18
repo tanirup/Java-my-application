@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="WebShopのログインページです。"
+    >
+
+    <title>ログイン | WebShop</title>
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- 全ページ共通CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/common.css}"
+        href="/css/common.css"
+    >
+
+    <!-- ログイン画面専用CSS -->
+    <link
+        rel="stylesheet"
+        th:href="@{/css/login.css}"
+        href="/css/login.css"
+    >
+
+    <!-- 全ページ共通JavaScript -->
+    <script
+        th:src="@{/js/common.js}"
+        src="/js/common.js"
+        defer
+    ></script>
+
+    <!-- ログイン画面専用JavaScript -->
+    <script
+        th:src="@{/js/login.js}"
+        src="/js/login.js"
+        defer
+    ></script>
+</head>
+
+<body class="auth-page">
+
+    <!-- 背景装飾 -->
+    <div
+        class="background-decoration"
+        aria-hidden="true"
+    >
+        <div
+            class="background-decoration__circle
+                   background-decoration__circle--one"
+        ></div>
+
+        <div
+            class="background-decoration__circle
+                   background-decoration__circle--two"
+        ></div>
+
+        <div class="background-decoration__grid"></div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+
+        <div class="site-header__inner">
+
+            <a
+                href="/webshop"
+                th:href="@{/webshop}"
+                class="brand"
+                aria-label="WebShopログインページ"
+            >
+                <span class="brand__logo">
+                    W
+                </span>
+
+                <span class="brand__text">
+
+                    <span class="brand__name">
+                        WebShop
+                    </span>
+
+                    <span class="brand__subtext">
+                        Premium Online Store
+                    </span>
+
+                </span>
+            </a>
+
+            <a
+                href="/webshop/register"
+                th:href="@{/webshop/register}"
+                class="header-link"
+            >
+                アカウント作成
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="auth-layout">
+
+        <!-- 左側の説明エリア -->
+        <section
+            class="auth-visual"
+            data-animate="fade-left"
+        >
+
+            <div class="auth-visual__content">
+
+                <span class="eyebrow">
+                    SMART SHOPPING EXPERIENCE
+                </span>
+
+                <h1 class="auth-visual__title">
+                    あなたの日常に、<br>
+                    <span>新しい価値</span>を。
+                </h1>
+
+                <p class="auth-visual__description">
+                    厳選された商品を、
+                    快適で安全なオンライン体験とともにお届けします。
+                </p>
+
+                <div class="feature-list">
+
+                    <!-- セキュリティ -->
+                    <article class="feature-item">
+
+                        <div class="feature-item__icon">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 2 4 5v6c0 5.05 3.41 9.74 8 11
+                                       4.59-1.26 8-5.95 8-11V5l-8-3Zm0
+                                       2.18 6 2.25V11c0 3.88-2.46
+                                       7.58-6 8.82C8.46 18.58 6 14.88
+                                       6 11V6.43l6-2.25Z"
+                                />
+
+                                <path
+                                    d="m10.6 14.6-2.1-2.1
+                                       1.4-1.4.7.7 3.5-3.5
+                                       1.4 1.4-4.9 4.9Z"
+                                />
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                安心のセキュリティ
+                            </h2>
+
+                            <p>
+                                大切な情報を安全に管理します。
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- 配送 -->
+                    <article class="feature-item">
+
+                        <div class="feature-item__icon">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M3 6h13v10H3V6Zm2 2v6h9V8H5Zm12
+                                       1h2.5l1.5 2v3h-4V9Zm-10 8a2
+                                       2 0 1 0 0 4 2 2 0 0 0 0-4Zm10
+                                       0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                                />
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                スムーズなお届け
+                            </h2>
+
+                            <p>
+                                注文状況を分かりやすく確認できます。
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- サポート -->
+                    <article class="feature-item">
+
+                        <div class="feature-item__icon">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 2a10 10 0 1 0 0 20
+                                       10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm1.65-7.35-.9.92C13.03
+                                       11.3 13 11.75 13 13h-2v-.5c0-.8.03-1.6
+                                       1.15-2.73l1.1-1.12A1.6 1.6 0 0 0
+                                       13.7 7.5a1.7 1.7 0 0 0-3.3-.55l-1.83-.75A3.7
+                                       3.7 0 0 1 15.7 7.5c0 .82-.33
+                                       1.57-1.05 2.15Z"
+                                />
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                充実したサポート
+                            </h2>
+
+                            <p>
+                                購入後も丁寧にサポートします。
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 右側のログインフォーム -->
+        <section
+            class="auth-panel"
+            data-animate="fade-right"
+        >
+
+            <div class="auth-card">
+
+                <div class="auth-card__header">
+
+                    <span class="auth-card__label">
+                        WELCOME BACK
+                    </span>
+
+                    <h2>
+                        ログイン
+                    </h2>
+
+                    <p>
+                        登録済みのアカウント情報を入力してください。
+                    </p>
+
+                </div>
+
+                <!-- 新規登録成功メッセージ -->
+                <p
+                    class="form-message"
+                    th:if="${successMessage}"
+                    th:text="${successMessage}"
+                    aria-live="polite"
+                >
+                    ユーザー登録が完了しました。
+                </p>
+
+                <!-- ログイン失敗メッセージ -->
+                <p
+                    class="form-message"
+                    th:if="${param.error}"
+                    aria-live="polite"
+                >
+                    ユーザーIDまたはパスワードが正しくありません。
+                </p>
+
+                <!-- ログアウト完了メッセージ -->
+                <p
+                    class="form-message"
+                    th:if="${param.logout}"
+                    aria-live="polite"
+                >
+                    ログアウトしました。
+                </p>
+
+                <form
+                    action="/UserLogin"
+                    th:action="@{/UserLogin}"
+                    method="post"
+                    class="auth-form"
+                    data-form="login"
+                >
+
+                    <!-- ユーザーID -->
+                    <div class="form-group">
+
+                        <label for="userId">
+                            ユーザーID
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span
+                                class="input-wrapper__icon"
+                                aria-hidden="true"
+                            >
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 12a5 5 0 1 0 0-10
+                                           5 5 0 0 0 0 10Zm0-8a3
+                                           3 0 1 1 0 6 3 3 0 0 1
+                                           0-6Zm0 10c-4.42 0-8
+                                           2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5Zm-6
+                                           6v-1c0-1.17 2.34-3 6-3s6
+                                           1.83 6 3v1H6Z"
+                                    />
+                                </svg>
+                            </span>
+
+                            <input
+                                type="text"
+                                id="userId"
+                                name="userId"
+                                placeholder="例：webshop_user"
+                                autocomplete="username"
+                                minlength="4"
+                                maxlength="30"
+                                pattern="[a-zA-Z0-9_]+"
+                                required
+                            >
+
+                        </div>
+
+                        <p
+                            class="form-message"
+                            data-error-for="userId"
+                            aria-live="polite"
+                        ></p>
+
+                    </div>
+
+                    <!-- パスワード -->
+                    <div class="form-group">
+
+                        <div class="form-label-row">
+
+                            <label for="password">
+                                パスワード
+                            </label>
+
+                            <a
+                                href="#"
+                                class="text-link"
+                            >
+                                パスワードを忘れた方
+                            </a>
+
+                        </div>
+
+                        <div class="input-wrapper">
+
+                            <span
+                                class="input-wrapper__icon"
+                                aria-hidden="true"
+                            >
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M17 8h-1V6a4 4 0 0
+                                           0-8 0v2H7a3 3 0 0 0-3
+                                           3v8a3 3 0 0 0 3 3h10a3
+                                           3 0 0 0 3-3v-8a3 3 0
+                                           0 0-3-3Zm-7-2a2 2 0 0
+                                           1 4 0v2h-4V6Zm8 13a1
+                                           1 0 0 1-1 1H7a1 1 0 0
+                                           1-1-1v-8a1 1 0 0 1 1-1h10a1
+                                           1 0 0 1 1 1v8Z"
+                                    />
+                                </svg>
+                            </span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="パスワードを入力"
+                                autocomplete="current-password"
+                                maxlength="64"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-password-toggle="password"
+                                aria-label="パスワードを表示する"
+                                aria-pressed="false"
+                            >
+
+                                <svg
+                                    class="password-toggle__show"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M12 5c-5.5 0-9.5 5-9.5
+                                           7s4 7 9.5 7 9.5-5
+                                           9.5-7S17.5 5 12 5Zm0
+                                           12c-3.86 0-7.07-3.22-7.48-5
+                                           .41-1.78 3.62-5 7.48-5s7.07
+                                           3.22 7.48 5c-.41 1.78-3.62
+                                           5-7.48 5Zm0-8a3 3 0 1
+                                           0 0 6 3 3 0 0 0 0-6Z"
+                                    />
+                                </svg>
+
+                                <svg
+                                    class="password-toggle__hide"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="m3.27 2 18.73 18.73-1.27
+                                           1.27-3.02-3.02A10.8 10.8 0
+                                           0 1 12 20c-5.5 0-9.5-5-9.5-7
+                                           0-1.06 1.12-2.78 3.02-4.28L2
+                                           5.27 3.27 2Zm3.69 8.16C5.53
+                                           11.26 4.72 12.45 4.52 13c.41
+                                           1.78 3.62 5 7.48 5 1.53 0
+                                           2.95-.51 4.12-1.27l-1.6-1.6A3
+                                           3 0 0 1 9.87 10.5l-1.4-1.4c-.53
+                                           .3-1.04.66-1.51 1.06ZM12
+                                           6c5.5 0 9.5 5 9.5 7 0
+                                           .83-.69 2.04-1.9 3.27l-1.42-1.42c.76-.82
+                                           1.15-1.56 1.3-1.85-.41-1.78-3.62-5-7.48-5-.64
+                                           0-1.25.09-1.83.25L8.62
+                                           6.7A10.95 10.95 0 0 1 12 6Z"
+                                    />
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                        <p
+                            class="form-message"
+                            data-error-for="password"
+                            aria-live="polite"
+                        ></p>
+
+                    </div>
+
+                    <!-- ログイン状態保持 -->
+                    <label class="checkbox">
+
+                        <input
+                            type="checkbox"
+                            name="remember-me"
+                        >
+
+                        <span class="checkbox__control"></span>
+
+                        <span>
+                            ログイン状態を保持する
+                        </span>
+
+                    </label>
+
+                    <!-- ログインボタン -->
+                    <button
+                        type="submit"
+                        class="button button--primary button--full"
+                    >
+                        <span>
+                            ログイン
+                        </span>
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="m13 5-1.4 1.4 4.6 4.6H4v2h12.2l-4.6
+                                   4.6L13 19l7-7-7-7Z"
+                            />
+                        </svg>
+
+                    </button>
+
+                </form>
+
+                <div class="divider">
+                    <span>
+                        または
+                    </span>
+                </div>
+
+                <p class="auth-card__footer">
+
+                    アカウントをお持ちでない方は
+
+                    <a
+                        href="/webshop/register"
+                        th:href="@{/webshop/register}"
+                        class="text-link text-link--strong"
+                    >
+                        新規登録
+                    </a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="site-footer">
+
+        <p>
+            &copy;
+            <span data-current-year>2026</span>
+            WebShop. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

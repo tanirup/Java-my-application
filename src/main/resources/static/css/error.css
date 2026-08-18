@@ -1,0 +1,283 @@
+/*********************************
+    error.css
+    エラー画面共通スタイル
+*********************************/
+
+/* ==============================
+   ページ全体
+============================== */
+
+.result-page {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+/* ==============================
+   メインレイアウト
+============================== */
+
+.result-layout {
+    display: flex;
+    width: min(100% - 32px, 720px);
+    flex: 1;
+    margin: 0 auto;
+    padding: 48px 0;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==============================
+   エラーカード
+============================== */
+
+.result-card {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: clamp(32px, 5vw, 52px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-large);
+    text-align: center;
+    backdrop-filter: blur(24px);
+}
+
+.result-card::before {
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(227, 72, 90, 0.7),
+            transparent
+        );
+    content: "";
+}
+
+.result-card--error {
+    border-color: rgba(227, 72, 90, 0.18);
+}
+
+/* ==============================
+   エラーアイコン
+============================== */
+
+.result-icon {
+    display: grid;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 26px;
+    border-radius: 50%;
+    place-items: center;
+    font-size: 46px;
+    line-height: 1;
+}
+
+.result-icon--error {
+    color: var(--color-danger);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(227, 72, 90, 0.16),
+            rgba(255, 255, 255, 0.8)
+        );
+    box-shadow:
+        0 16px 32px rgba(227, 72, 90, 0.13);
+}
+
+/* ==============================
+   見出し
+============================== */
+
+.result-card__header {
+    margin-bottom: 28px;
+}
+
+.result-card__label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--color-danger);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.result-card__header h1 {
+    margin: 0;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -0.035em;
+}
+
+.result-card__header p {
+    margin: 12px 0 0;
+    color: var(--color-text-soft);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ==============================
+   エラーメッセージ
+============================== */
+
+.result-message {
+    padding: 22px;
+    border: 1px solid rgba(227, 72, 90, 0.14);
+    border-radius: var(--radius-medium);
+    background: rgba(227, 72, 90, 0.055);
+    color: var(--color-text-soft);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.result-message p {
+    margin: 0;
+}
+
+.result-message p + p {
+    margin-top: 12px;
+}
+
+.result-message__warning {
+    color: var(--color-danger);
+    font-weight: 700;
+}
+
+/* ==============================
+   入力時の確認事項
+============================== */
+
+.error-help {
+    margin-top: 24px;
+    padding: 22px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: rgba(255, 255, 255, 0.55);
+    text-align: left;
+}
+
+.error-help__title {
+    margin: 0 0 14px;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.error-help__list {
+    display: grid;
+    margin: 0;
+    padding-left: 20px;
+    gap: 9px;
+    color: var(--color-text-soft);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.error-help__list li::marker {
+    color: var(--color-danger);
+}
+
+/* ==============================
+   操作ボタン
+============================== */
+
+.result-actions {
+    display: flex;
+    margin-top: 32px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.result-actions .button {
+    min-width: 220px;
+}
+
+.result-actions .button svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ==============================
+   補足
+============================== */
+
+.result-note {
+    margin: 24px 0 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+/* ==============================
+   アニメーション
+============================== */
+
+.js [data-animate="fade-up"] {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+.js [data-animate="fade-up"].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==============================
+   レスポンシブ対応
+============================== */
+
+@media (max-width: 600px) {
+    .result-layout {
+        width: min(100% - 24px, 520px);
+        padding: 28px 0;
+    }
+
+    .result-card {
+        padding: 30px 20px;
+        border-radius: 24px;
+    }
+
+    .result-icon {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 22px;
+        font-size: 40px;
+    }
+
+    .result-card__header {
+        margin-bottom: 24px;
+    }
+
+    .result-card__header h1 {
+        font-size: 28px;
+    }
+
+    .result-message {
+        padding: 18px;
+        font-size: 13px;
+    }
+
+    .error-help {
+        padding: 18px;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .result-actions .button {
+        width: 100%;
+        min-width: 0;
+    }
+}
